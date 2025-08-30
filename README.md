@@ -1,0 +1,2 @@
+# xostudio
+TextStudio
