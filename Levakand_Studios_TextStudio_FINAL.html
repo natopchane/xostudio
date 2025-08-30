@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>X.O Text Effects Editor - Онлайн редактор текста и обложек</title>
+  <meta name="description" content="Создавай яркие текстовые эффекты онлайн с помощью X.O: YouTube обложки, превью, посты в соцсетях. Бесплатный редактор X.O Studios — быстро, стильно, профессионально.">
+  <meta name="keywords" content="онлайн редактор текста, text effects editor, генератор текста, text png, text to image, бесплатный текстовый редактор, AI text editor, ИИ обложки, YouTube cover text, stylish fonts">
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="X.O Text Effects Editor — Онлайн генератор текста ">
+  <meta property="og:description" content="Создавай стильные текстовые эффекты, YouTube обложки и соцсетевые превью бесплатно. Онлайн-редактор X.O Studios powered by Levakand.">
+  <meta property="og:image" content="https://<ТВОЙ-ДОМЕН>/assets/preview.png">
+  <meta property="og:url" content="https://<ТВОЙ-ДОМЕН>/">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="X.O Text Effects Editor - Онлайн генератор текста">
+  <meta name="twitter:description" content="Создавай стильные текстовые эффекты и обложки онлайн, бесплатно.">
+  <meta name="twitter:image" content="https://<ТВОЙ-ДОМЕН>/assets/preview.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="assets/1.svg">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/1.svg">
+<link rel="alternate icon" type="image/png" href="assets/1.png">
+<link href="https://fonts.googleapis.com/css2?
+family=Montserrat:wght@800
+&family=Oswald:wght@400;700
+&family=Roboto+Condensed:wght@400;700
+&family=Playfair+Display:wght@400;700
+&family=Bebas+Neue
+&family=Russo+One
+&family=Press+Start+2P
+&family=Monoton
+&family=Lobster
+&family=Pacifico
+&family=Luckiest+Guy
+&family=Fredoka+One
+&family=Cinzel+Decorative:wght@700
+&family=Bangers
+&family=Iceberg
+&family=Creepster
+&family=Aboreto
+&family=Anton
+&family=Manrope:wght@400;700
+&family=Rubik:wght@400;700
+&family=Exo+2:wght@400;700
+&family=Poiret+One
+&family=Yeseva+One
+&family=Comfortaa:wght@400;700
+&display=swap&subset=cyrillic"
+rel="stylesheet">
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Effects Editor | X.O</title>
+<style>
+:root{
+  --bg:#0b0b10; --fg:#f2f3f7; --mut:#aab0ba;
+  --card:#15161e; --bor:#232432;
+  --warn:#ff6b6b; --acc1:#1fd1a5; --acc2:#6ee7f3;
+  --r:14px;                    /* общий радиус */
+  --gap:12px;                  /* базовый отступ */
+  --shadow:0 10px 24px rgba(0,0,0,.35);
+  --shadow-soft:0 6px 16px rgba(0,0,0,.28);
+}
+
+html,body{
+  margin:0; height:100%;
+  background:var(--bg); color:var(--fg);
+  font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+.app{
+  display:grid;
+  grid-template-columns: clamp(260px, 22vw, 320px) 1fr;
+  min-height:100vh;
+}
+
+aside{
+  border-right:1px solid var(--bor);
+  padding:16px 14px;
+  background:#101119;
+  overflow:auto;
+}
+
+main{
+  padding:16px;
+  display:flex; flex-direction:column; gap:var(--gap);
+  overflow:hidden;
+}
+
+h1{
+  font-size:18px; margin:0 0 10px;
+  letter-spacing:.02em;
+}
+.mut{ color:var(--mut); font-size:12px; }
+
+/* базовая карточка */
+.card{
+  background:var(--card);
+  border:1px solid var(--bor);
+  border-radius:var(--r);
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+
+/* строка-контролы */
+.row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+/* поля ввода */
+input[type="text"],
+input[type="number"],
+select,
+textarea{
+  width:100%;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid #2a2b3a;
+  background:#0f1016;
+  color:var(--fg);
+  font-size:13px;
+  outline:none;
+  transition:box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+textarea{ min-height:88px; white-space:pre-wrap; resize:vertical; }
+input[type="color"]{ width:100%; height:34px; border:none; background:transparent; padding:0; }
+
+/* приятный фокус и hover для полей */
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover,
+textarea:hover{
+  border-color:#343647;
+  background:#12131b;
+}
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus{
+  border-color:#3aae90;
+  box-shadow:0 0 0 2px rgba(31,209,165,.22);
+  background:#131521;
+}
+
+/* мини-заголовок секций (можно использовать над холстом/панелями) */
+.section-title{
+  display:flex; align-items:center; justify-content:space-between;
+  margin:4px 0 8px;
+  font-size:13px; color:#cfd3dc;
+}
+.section-title .hint{ color:var(--mut); font-size:12px; }
+
+/* аккуратная рамка вокруг превью-холста (если есть .preview-wrap) */
+.preview-wrap{
+  position:relative;
+  background:#0f1118;
+  border:1px solid var(--bor);
+  border-radius:var(--r);
+  box-shadow:var(--shadow-soft);
+  overflow:hidden;
+}
+
+
+/* мягкие скроллы (если ещё не ставил) */
+*::-webkit-scrollbar{ width:8px; height:8px; }
+*::-webkit-scrollbar-track{ background:#0f1218; border-radius:8px; }
+*::-webkit-scrollbar-thumb{ background:#3b4252; border-radius:8px; border:2px solid #0f1218; }
+*::-webkit-scrollbar-thumb:hover{ background:#4c566a; }
+*{ scrollbar-width:thin; scrollbar-color:#4c566a #0f1218; }
+
+/* ==== Кнопки ==== */
+button{
+  appearance:none; border:none;
+  background:linear-gradient(90deg,var(--acc1),var(--acc2));
+  color:#0b0b0f; font-weight:800;
+  padding:8px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:13px; letter-spacing:.2px;
+  box-shadow:0 6px 18px rgba(47,255,201,.25);
+  transition:all .2s ease;
+}
+button:hover{
+  box-shadow:0 8px 22px rgba(47,255,201,.35);
+  transform:translateY(-1px);
+}
+button:active{ transform:translateY(1px) scale(.98); }
+
+button.ghost{
+  background:#1a1b25;
+  border:1px solid #2a2b3a;
+  color:#d7deea;
+  box-shadow:none;
+  font-weight:600;
+}
+button.ghost:hover{
+  border-color:#3b3c48;
+  background:#22232e;
+  color:#fff;
+}
+
+/* ==== Пресеты ==== */
+.preset-btn{
+  width:100%; text-align:left;
+  background:#101018;
+  border:1px solid #2a2a36;
+  color:#eaeaf1;
+  margin:6px 0;
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:13px;
+  transition:all .18s ease;
+  position:relative;
+}
+.preset-btn:hover{
+  border-color:#3a3a4a;
+  background:#14151f;
+  transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.preset-btn:active{ transform:translateY(1px); }
+
+.preset-title{
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.3px;
+}
+.preset-desc{
+  display:block;
+  color:#9da3ae;
+  font-size:12px;
+  margin-top:2px;
+  line-height:1.3;
+}
+
+/* ==== Поле поиска ==== */
+.search{
+  margin-bottom:10px;
+}
+.search input{
+  border-radius:8px;
+  border:1px solid #2a2b3a;
+  padding:7px 10px;
+  font-size:13px;
+  background:#0f1016;
+  color:var(--fg);
+}
+.search input:focus{
+  border-color:#3aae90;
+  outline:none;
+  box-shadow:0 0 0 2px rgba(31,209,165,.22);
+}
+
+/* Preview fixed to 16:9 (YouTube cover) */
+.preview-wrap{
+  position:relative;
+  border:1px solid var(--bor);
+  border-radius:12px;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  max-width:100%;
+  background:#0d0e14;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+
+/* улучшенная шахматная подложка: чуть мельче клетки и мягче контраст */
+.checker{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(45deg, #242635 25%, transparent 25%),
+    linear-gradient(-45deg,#242635 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #242635 75%),
+    linear-gradient(-45deg,transparent 75%, #242635 75%);
+  background-size:18px 18px;
+  background-position:0 0, 0 9px, 9px -9px, -9px 0;
+  opacity:.65;
+  border-radius:12px;
+}
+
+/* лёгкая виньетка по краям, чтобы композиция не «плавала» */
+.preview-wrap::after{
+  content:"";
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 120% at 50% 50%,
+    rgba(0,0,0,0) 60%, rgba(0,0,0,.25) 100%);
+  z-index:1;
+}
+
+/* опциональные направляющие (правило третей): добавить класс .guides-on на .preview-wrap */
+.preview-wrap.guides-on::before{
+  content:"";
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    /* вертикальные 1/3 и 2/3 */
+    linear-gradient(90deg, transparent 32.9%, rgba(255,255,255,.12) 33%, rgba(255,255,255,.12) 34%, transparent 34%) ,
+    linear-gradient(90deg, transparent 65.9%, rgba(255,255,255,.12) 66%, rgba(255,255,255,.12) 67%, transparent 67%),
+    /* горизонтальные 1/3 и 2/3 */
+    linear-gradient(0deg,  transparent 32.9%, rgba(255,255,255,.12) 33%, rgba(255,255,255,.12) 34%, transparent 34%),
+    linear-gradient(0deg,  transparent 65.9%, rgba(255,255,255,.12) 66%, rgba(255,255,255,.12) 67%, transparent 67%);
+  mix-blend-mode: screen;
+}
+
+/* канвас поверх подложки и под направляющими/виньеткой */
+.preview-wrap canvas{
+  position:relative; z-index:0;
+  width:100%; height:100%;
+  object-fit:contain; display:block;
+}
+
+/* общие: если где-то напрямую используешь canvas */
+canvas{ display:block; width:100%; height:auto; position:relative; z-index:0; }
+
+/* грид-утилиты */
+.grid{ display:grid; gap:10px; grid-template-columns:repeat(12,1fr); }
+.col-12{ grid-column:span 12; }
+.col-6{ grid-column:span 6; }
+.col-4{ grid-column:span 4; }
+.col-3{ grid-column:span 3; }
+
+/* предупреждения */
+.warn{
+  background:#201315; border:1px solid #3b1c1f;
+  color:#ffd6d6; border-radius:10px;
+  padding:8px 10px; margin-bottom:10px;
+}
+
+/* Pretty file inputs (modern browsers) */
+input[type="file"]{
+  color:#cfd6e6; background:#0f1016;
+  border:1px solid #2a2b3a; border-radius:10px;
+  padding:6px 8px; font-size:13px;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input[type="file"]:hover{ border-color:#343647; background:#12131b; }
+input[type="file"]:focus{ outline:none; border-color:#3aae90; box-shadow:0 0 0 2px rgba(31,209,165,.22); }
+
+input[type="file"]::file-selector-button{
+  margin-right:8px; border:none; background:#1a1b25; color:#d7deea;
+  padding:6px 10px; border-radius:8px; cursor:pointer; font-weight:700;
+  transition:background .12s ease, color .12s ease;
+}
+input[type="file"]::file-selector-button:hover{ background:#222436; color:#fff; }
+
+/* Safari fallback */
+input[type="file"]::-webkit-file-upload-button{
+  margin-right:8px; border:none; background:#1a1b25; color:#d7deea;
+  padding:6px 10px; border-radius:8px; cursor:pointer; font-weight:700;
+}
+
+</style>
+
+<!-- Levakand Studios — additive topbar -->
+<style>
+/* Levakand Studios — additive topbar (refined) */
+.lvk-topbar{
+  position:sticky; top:0; z-index:1000;
+  height:54px; display:flex; align-items:center; gap:14px;
+  padding:0 12px;
+  background:linear-gradient(90deg,#0f1218,#151923);
+  border-bottom:1px solid #1e2230;
+  box-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+
+
+
+
+/* спейсер */
+.lvk-sp{ flex:1; }
+
+/* Кнопки в топбаре */
+.lvk-btn{
+  appearance:none; border:none; cursor:pointer;
+  background:linear-gradient(90deg,var(--acc1,#1fd1a5),var(--acc2,#6ee7f3));
+  color:#091018; font-weight:800; font-size:13px;
+  padding:8px 12px; border-radius:10px;
+  box-shadow:0 6px 18px rgba(31,209,165,.25);
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.lvk-btn:hover{ transform:translateY(-1px); box-shadow:0 8px 22px rgba(31,209,165,.35); }
+.lvk-btn:active{ transform:translateY(1px) scale(.98); }
+.lvk-btn:focus-visible{ outline:2px solid rgba(31,209,165,.5); outline-offset:2px; }
+
+/* Поповер */
+.lvk-pop{ position:relative; display:inline-block; }
+
+/* Меню поповера */
+.lvk-menu{
+  position:absolute; right:0; top:calc(100% + 10px);
+  min-width:230px; max-width:320px; max-height:60vh; overflow:auto;
+  background:#0f131d; color:#d9e7ff;
+  border:1px solid #283146; border-radius:12px;
+  padding:10px; box-shadow:0 18px 40px rgba(0,0,0,.45);
+  display:none; z-index:1200;
+  backdrop-filter:saturate(120%) blur(4px);
+}
+.lvk-open .lvk-menu{ display:block; }
+
+/* маленький «хвостик» у меню */
+.lvk-menu::before{
+  content:""; position:absolute; right:14px; top:-8px;
+  width:12px; height:12px; transform:rotate(45deg);
+  background:#0f131d; border-left:1px solid #283146; border-top:1px solid #283146;
+}
+
+/* строки/заголовок/действия в меню */
+.lvk-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.lvk-title{ font-weight:900; margin:4px 0 8px; color:#e9eef9; }
+.lvk-action{
+  width:100%; margin-top:8px; cursor:pointer;
+  background:linear-gradient(90deg,var(--acc1,#1fd1a5),var(--acc2,#6ee7f3));
+  color:#06141f; border:none; padding:8px 12px; border-radius:10px;
+  box-shadow:0 6px 18px rgba(31,209,165,.2);
+}
+.lvk-action:hover{ box-shadow:0 8px 22px rgba(31,209,165,.3); }
+
+
+/* подписи/лейблы в меню */
+.lvk-bg{ color:#cfd7e6; }
+.lvk-bg label{ margin-right:8px; color:#aab6c9; }
+
+/* Коллапсер настроек (гладко) */
+.settings-collapsible{
+  max-height:0; overflow:hidden;
+  opacity:0; transition:max-height .35s ease, opacity .25s ease;
+  will-change:max-height, opacity;
+}
+.settings-collapsible.open{
+  max-height:1200px; opacity:1;
+}
+
+/* Адаптив: ужмём топбар на узких экранах */
+@media (max-width: 880px){
+  .lvk-topbar{ height:50px; gap:10px; }
+  .lvk-brand{ font-size:16px; gap:8px; }
+  .lvk-brand .lvk-logo{ height:20px; }
+  .lvk-btn{ padding:7px 10px; border-radius:8px; }
+}
+
+
+
+/* логотип-иконка */
+.lvk-logo{
+  width:22px;height:22px;display:block;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.7))
+          drop-shadow(0 0 8px rgba(255,60,60,.35));
+}
+
+/* фирменный заголовок */
+.lvk-title{
+  --c1:#ff2a2a;   /* верх огня */
+  --c2:#da1010;   /* середина */
+  --c3:#5c0000;   /* низ */
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-weight:900;text-transform:uppercase;letter-spacing:.6px;
+  font-size:26px;line-height:1;
+
+  /* градиент по тексту */
+  background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 46%,var(--c3) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  /* тонкий контур + объёмная тень */
+  -webkit-text-stroke:1.2px #000;
+  text-shadow:
+     0 1px 0 #2a0000,
+    -1px 2px 0 #2a0000,
+    -2px 3px 0 #2a0000,
+     0 0 8px rgba(255,40,40,.18),
+     0 12px 24px rgba(0,0,0,.85);
+}
+
+
+/* --- Preset list: fixed inner scroll --- */
+aside{
+  display:flex;
+  flex-direction:column;
+  /* важно: родитель НЕ скроллит, скроллит только список */
+  overflow:visible;
+}
+
+#presetList{
+  /* ЖЁСТКО ограничиваем высоту списка */
+  max-height: 320px;               /* можно 360px, если нужно выше */
+  overflow-y: auto;                /* скроллим внутри */
+  margin:10px 0 0;
+  padding:8px;
+  border:1px solid var(--bor);
+  border-radius:12px;
+  background:#101018;
+}
+
+/* кнопки внутри списка */
+#presetList .preset-btn{
+  display:block; width:100%; text-align:left;
+  background:transparent; border:1px solid #2a2a36;
+  color:#eaeaf1; margin:6px 0; padding:10px 12px; border-radius:10px;
+  cursor:pointer; font-size:13px; font-weight:800; letter-spacing:.2px;
+}
+#presetList .preset-btn:hover{ background:#161726; border-color:#3a3a4a; }
+#presetList .preset-btn.active{
+  background:#1a1c2a; border-color:#5ae1cc; color:#5ae1cc;
+}
+
+/* скроллбар только у списка */
+#presetList::-webkit-scrollbar{ width:8px; height:8px; }
+#presetList::-webkit-scrollbar-track{ background:#0f1218; border-radius:10px; }
+#presetList::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#3af1c7,#14997a);
+  border-radius:10px; border:2px solid #0f1218;
+}
+
+#presetList{ scrollbar-width:thin; scrollbar-color:#3af1c7 #0f1218; }
+
+.preview-wrap {
+  max-width: 720px;    /* уменьшаем визуально */
+  aspect-ratio: 16 / 9;/* держим пропорцию YouTube */
+  margin: 0 auto;      /* центрируем */
+  position: relative;
+}
+
+.preview-wrap canvas {
+  width: 100%;         /* масштабируем канвас по контейнеру */
+  height: auto;        /* сохраняем 16:9 */
+  display: block;
+  border: 1px solid #333;
+  border-radius: 10px;
+}
+
+</style>
+
+<style>
+
+
+  /* общий ряд элементов в шапке */
+  .lvk-topbar{gap:12px}
+  .lvk-row.lvk-bg{display:flex;align-items:center;gap:10px}
+
+  /* ровные кнопки */
+  .lvk-btn{
+    height:36px; line-height:36px; padding:0 12px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius:10px; font-weight:800; letter-spacing:.2px;
+  }
+
+  /* блок «Скачать» + «Добавить фото» рядом и без скачков */
+  #lvkDlPop{display:flex; align-items:center; gap:8px; position:relative}
+  #lvkDlPop > .lvk-btn{white-space:nowrap}
+  #lvkAddBgBtn{white-space:nowrap}
+
+  /* меню экспорта — аккуратнее отступы */
+  .lvk-menu{margin-top:8px}
+</style>
+
+
+<style id="ovl-css">
+  .ovl-wrap{ margin-top:14px; }
+  .ovl-title{ font-weight:900; margin:0 0 8px; }
+  .ovl-grid{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px; max-height:220px; overflow:auto;
+    border:1px solid var(--bor); border-radius:10px; padding:6px; background:#101018;
+  }
+  .ovl-item{ position:relative; height:72px; border:1px solid #2a2b3a; border-radius:10px; cursor:pointer; }
+  .ovl-item:hover{ border-color:#3a3a4a; box-shadow:inset 0 0 0 2px rgba(36,213,161,.25); }
+  .ovl-item.active{ outline:2px solid #24d5a1; }
+  .ovl-thumb{ position:absolute; inset:0; border-radius:10px; }
+  .ovl-name{ position:absolute; left:8px; bottom:6px; font-size:12px; font-weight:800; opacity:.9 }
+  /* слой для эффектов поверх фона и под канвасом */
+  .preview-wrap{ position:relative; } /* уже есть, но дублировать не вредно */  /* 16:9 контейнер */
+  .preview-wrap canvas{ position:relative; z-index:1; } /* канвас сверху слоя */  /* см. твой CSS */ 
+  #lvkOverlay{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+</style>
+<style id="ovl-scroll-css">
+  /* скролл только для сетки оверлеев */
+  #ovlGrid::-webkit-scrollbar {
+    width: 8px;
+  }
+  #ovlGrid::-webkit-scrollbar-track {
+    background: #0e1320;
+    border-radius: 10px;
+  }
+  #ovlGrid::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #24d5a1, #69e3f7);
+    border-radius: 10px;
+  }
+  #ovlGrid::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #1fbf90, #57cbe0);
+  }
+
+  /* Firefox */
+  #ovlGrid {
+    scrollbar-width: thin;
+    scrollbar-color: #24d5a1 #0e1320;
+  }
+  /* скрываем все .chip, кроме текстовой, пока не открыт режим настроек */
+body:not(.settings-open) .chip{ display:none !important; }
+body:not(.settings-open) .chip.chip--text{ display:block !important; }
+
+/* компактная кнопка "Настройки" */
+#settingsToggleMini{
+  height:30px; padding:0 10px; margin-left:8px;
+  border:1px solid #2a2f3a; border-radius:8px;
+  background:#171a22; color:#e9eef9; cursor:pointer;
+}
+#settingsToggleMini:hover{ background:#1a1f2a; }
+
+</style>
+<style>
+  .ff-mini{
+    height: 30px;               /* компактнее */
+    padding: 0 10px;
+    font-size: 13px;
+    line-height: 30px;
+    border-radius: 8px;
+    border: 1px solid #2a2f3a;
+    background: #171a22;
+    color: #e9eef9;
+    outline: none;
+  }
+  .ff-mini:focus{ box-shadow: 0 0 0 2px rgba(31,209,165,.25); border-color:#3a9e87; }
+/* Превью плиток оверлеев */
+#ovlGrid .ovl-thumb{
+  position:relative; aspect-ratio:16/9; overflow:hidden;
+  background:#0f1218;               /* фоновый цвет */
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+/* шахматная подложка, чтобы прозрачные/белые PNG были видны */
+#ovlGrid .ovl-thumb::before{
+  content:""; position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(45deg,#1a2030 25%,transparent 25%) 0 0/12px 12px,
+    linear-gradient(45deg,transparent 75%,#1a2030 75%) 0 0/12px 12px,
+    linear-gradient(45deg,#1a2030 25%,transparent 25%) 6px 6px/12px 12px,
+    linear-gradient(45deg,transparent 75%,#1a2030 75%) 6px 6px/12px 12px;
+  opacity:.35;
+}
+
+/* само изображение превью */
+#ovlGrid .ovl-thumb img{
+  position:relative; z-index:1; width:100%; height:100%; object-fit:cover;
+  image-rendering:auto; opacity:.95;
+}
+
+/* мягкий градиент сверху, чтобы белые детали не «терялись» */
+#ovlGrid .ovl-thumb::after{
+  content:""; position:absolute; inset:0; z-index:2;
+  background:linear-gradient(0deg, rgba(0,0,0,.08), rgba(0,0,0,0));
+}
+/* ===== Универсальный тёмный скроллбар ===== */
+/* Chrome/Edge/Safari */
+*::-webkit-scrollbar{
+  width: 8px;              /* толщина вертикального */
+  height: 8px;             /* толщина горизонтального */
+}
+*::-webkit-scrollbar-track{
+  background: #0f1218;     /* трек */
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb{
+  background: #3b4252;     /* бегунок */
+  border-radius: 8px;
+  border: 2px solid #0f1218; /* «просвет» вокруг бегунка */
+}
+*::-webkit-scrollbar-thumb:hover{
+  background: #4c566a;
+}
+
+/* Firefox */
+*{
+  scrollbar-width: thin;                 /* thin | auto | none */
+  scrollbar-color: #4c566a #0f1218;      /* thumb | track */
+}
+
+/* ===== Точечно потемнее для твоих зон ===== */
+#ovlGrid{ scrollbar-gutter: stable; }    /* чтобы контент не прыгал при появлении скролла */
+
+.font-picker .fp-list,
+.ff-dd .ff-dd-menu{
+  /* если используешь кастомный дроп со шрифтами */
+  scrollbar-width: thin;
+}
+
+
+
+/* лого (svg/png) */
+.lvk-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.ovl-footer{
+  margin-top:12px;
+  padding:10px;
+  border:1px solid #2a2f3a;
+  border-radius:10px;
+  background:#12151e;
+  font-size:13px;
+  line-height:1.4;
+  color:#aab0ba;
+  text-align:center;
+}
+.ovl-footer a{
+  color:#ff4d4d;
+  text-decoration:none;
+  font-weight:600;
+}
+.ovl-footer a:hover{
+  color:#ff6666;
+  text-decoration:underline;
+}
+.lvk-modal[hidden]{ display:none; }
+.lvk-modal{ position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; }
+
+.lvk-modal-backdrop{
+  position:absolute; inset:0;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(3px);
+}
+
+.lvk-modal-content{
+  position:relative; z-index:1;
+  max-width:520px; width:90%;
+  background:#151820;
+  border:1px solid #2a2f3a;
+  border-radius:12px;
+  padding:20px 24px;
+  color:#e9eef9;
+  font-size:14px; line-height:1.5;
+  box-shadow:0 12px 30px rgba(0,0,0,.6);
+  animation:modalIn .25s ease;
+}
+
+.lvk-modal-content h2{
+  margin-top:0; font-size:18px;
+  color:#1fd1a5;
+}
+
+.lvk-modal-close{
+  position:absolute; top:10px; right:10px;
+  background:none; border:none;
+  color:#aab0ba; font-size:18px;
+  cursor:pointer;
+}
+.lvk-modal-close:hover{ color:#fff; }
+
+@keyframes modalIn{
+  from{ transform:scale(.9); opacity:0; }
+  to{ transform:scale(1); opacity:1; }
+}
+
+.lvk-modal-content a{
+  color:#ff4d4d;
+  font-weight:600;
+  text-decoration:none;
+}
+.lvk-modal-content a:hover{
+  text-decoration:underline;
+  color:#ff6666;
+}
+/* === Fullscreen Splash (polished, no black smear) === */
+body.splash-lock{ overflow:hidden; }
+
+.splash{
+  position:fixed; inset:0; z-index:9999;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(120% 120% at 50% 50%, #0c1018 0%, #090d14 70%, #070a10 100%);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.splash.is-hidden{ opacity:0; transform:scale(1.02); pointer-events:none; }
+
+.splash-inner{
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  padding:28px; max-width:min(92vw, 860px);
+}
+
+/* Логотип — аккуратный поп, без лишних теней */
+.splash-logo{
+  width:92px; height:auto; display:block;
+  opacity:0; transform:translateY(10px) scale(.9) rotate(-4deg);
+  filter:blur(2px);
+  animation:spLogo .8s cubic-bezier(.2,.8,.2,1) .05s forwards;
+}
+
+/* ДО: у заголовка */
+.splash-head{
+  /* ...остальное... */
+  /* было без обрезки */
+}
+
+/* ПОСЛЕ: добавь обрезку */
+.splash-head{
+  /* твои свойства... */
+  overflow:hidden;              /* << блик не выходит наружу */
+}
+
+/* ДО: блик */
+.splash-head.done::after{
+  content:"";
+  position:absolute; inset:-6px -12px;
+  background:linear-gradient(110deg, transparent 10%, rgba(255,255,255,.55) 35%, transparent 60%);
+  mix-blend-mode:screen;
+  filter:blur(6px);
+  transform:translateX(-120%) skewX(-18deg);
+  animation:shineSweep 900ms ease .12s forwards;
+}
+
+/* ПОСЛЕ: мягче и строго в пределах текста */
+.splash-head.done::after{
+  content:"";
+  position:absolute; left:-20%; top:-20%;
+  width:140%; height:140%;                 /* с запасом, но внутри overflow */
+  background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  filter:blur(3px);                         /* меньше размытия = меньше «грязи» */
+  mix-blend-mode:normal;                    /* без экрана, чтобы не «светило» фон */
+  transform:translateX(-110%) skewX(-14deg);
+  animation:shineSweep 800ms ease-out .15s forwards;
+}
+.splash-head.shine-done::after{ display:none !important; }
+/* было */
+.splash-head .ch{
+  opacity:0; filter:blur(6px);
+  transform:translateY(24px) scale(.92) rotateX(25deg);
+  animation:chRise .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+/* стало */
+.splash-head .ch{
+  opacity:0; filter:blur(4px);
+  transform:translateY(26px) scale(.9) rotateX(28deg);
+  animation:chRise .6s cubic-bezier(.22,1.06,.2,1) forwards; /* чуть «пружины» */
+}
+
+/* keyframes можно оставить те же, либо чуть короче: */
+@keyframes shineSweep { to { transform:translateX(110%) skewX(-14deg); } }
+
+
+/* === Keyframes === */
+@keyframes spLogo{
+  0%{opacity:0; transform:translateY(10px) scale(.9) rotate(-4deg); filter:blur(2px);}
+  60%{opacity:1; transform:translateY(-2px) scale(1.02) rotate(0); filter:blur(0);}
+  100%{opacity:1; transform:translateY(0) scale(1) rotate(0); filter:blur(0);}
+}
+@keyframes chRise{
+  0%{opacity:0; transform:translateY(24px) scale(.92) rotateX(25deg); filter:blur(6px);}
+  100%{opacity:1; transform:translateY(0) scale(1) rotateX(0deg); filter:blur(0);}
+}
+@keyframes shineSweep{
+  to{ transform:translateX(120%) skewX(-18deg); }
+}
+@keyframes spSub{
+  0%{opacity:0; transform:translateY(6px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* Mobile */
+@media (max-width:600px){
+  .splash-logo{ width:76px; }
+  .splash-head{ font-size:26px; letter-spacing:.06em; }
+  .splash-sub{ font-size:12px; }
+}
+
+/* reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .splash, .splash-logo, .splash-head .ch, .splash-sub{ animation:none !important; opacity:1 !important; transform:none !important; filter:none !important; }
+  .splash-head.done::after{ display:none !important; }
+}
+
+</style>
+
+</head>
+<body>
+<!-- SPLASH / полноэкранный старт -->
+<section id="lvkSplash" class="splash" aria-label="Вступительный экран">
+  <div class="splash-inner">
+    <img class="splash-logo" src="assets/2.svg" alt="Levakand">
+    <h1 class="splash-head" data-text="X.O FREE TEXT EFFECTS EDITOR"></h1>
+    <p class="splash-sub">Бесплатный редактор эффектов текста | обложки и титры за минуты.</p>
+<button class="splash-skip" type="button" autofocus>Пропустить</button>
+
+  </div>
+</section>
+
+<div class="lvk-topbar">
+<a class="lvk-brand" href="#">
+  <img class="lvk-logo" src="assets/2.svg" alt="">
+
+</a>
+<!-- Модальное окно -->
+<div id="lvkModal" class="lvk-modal" hidden>
+  <div class="lvk-modal-backdrop"></div>
+  <div class="lvk-modal-content">
+    <button class="lvk-modal-close" aria-label="Закрыть">✕</button>
+    <h2>ℹ️ Информация и помощь</h2>
+
+    <p>
+      💡 Если у вас есть вопросы, идеи или предложения — пишите в 
+      <a href="https://t.me/levakand_pro" target="_blank">Telegram @levakand_pro</a>.
+    </p>
+
+    <p>
+      🎞️ Обратите внимание: если оверлей «не виден» или слишком тёмный — попробуйте использовать
+      <b>светлое изображение</b> в фоне, чтобы эффект проявился лучше.
+    </p>
+
+    <p>
+      🙏 Всё в этом редакторе <b>абсолютно бесплатно и навсегда</b>. 
+      Единственная просьба — поддержите проект, подписавшись на мой 
+      <a href="https://www.youtube.com/@horrorcurrent" target="_blank">YouTube канал <b>Horror Current</b></a>.
+    </p>
+
+    <hr style="border:none; border-top:1px solid #2a2f3a; margin:16px 0">
+
+    <p>
+      ✨ Как пользоваться:<br>
+      – Выберите <b>пресет</b> или настройте текст вручную.<br>
+      – Добавьте <b>оверлей</b> для атмосферы.<br>
+      – Экспортируйте результат в <b>PNG / JPEG / SVG</b>.<br>
+      – В «Настройках» есть шрифты, стили и доп. параметры.
+    </p>
+  </div>
+</div>
+
+
+  <div class="lvk-sp"></div>
+  <div class="lvk-row lvk-bg">
+    <strong style="margin-right:6px">Фон:</strong>
+    <label><input type="radio" name="lvk_bg" value="transparent" checked> прозрачный</label>
+    <label><input type="radio" name="lvk_bg" value="white"> темный</label>
+  </div>
+  <div class="lvk-pop" id="lvkDlPop">
+    <button class="lvk-btn">Скачать</button>
+    <button id="lvkAddBgBtn" class="lvk-btn">Добавить фото</button>
+<input type="file" id="lvkAddBg" accept="image/*" style="display:none">
+    <div class="lvk-menu">
+
+      <div class="lvk-row">
+        <label><input type="radio" name="lvk_ftype" value="png" checked> PNG</label>
+        <label><input type="radio" name="lvk_ftype" value="jpeg"> JPEG</label>
+        <label><input type="radio" name="lvk_ftype" value="svg"> SVG</label>
+      </div>
+
+
+      <div class="lvk-row" style="margin-top:6px">
+        <label><input type="checkbox" id="lvkTransparent" checked> Прозрачный фон</label>
+      </div>
+      <button class="lvk-action" id="lvkDoDownload">Скачать файл</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="app">
+  <aside>
+    <h1>🎛️ БЕСПЛАТНЫЕ ПРЕСЕТЫ</h1> 
+    <div class="row" style="margin-bottom:8px">
+      <input id="presetSearch" type="text" placeholder="Поиск по стилям…" style="flex:1 1 auto">
+      <input id="importFile" type="file" accept=".js" style="display:none">
+    </div>
+    
+    <div id="presetList"></div>
+    <div class="card" style="margin-top:12px">
+      
+    </div>
+  <div class="ovl-footer">
+  🙏 Спасибо за поддержку!<br>
+  Подпишись на мой <a href="https://www.youtube.com/@horrorcurrent" target="_blank">YouTube канал <b>Horror Current</b></a>
+</div>
+  
+  </aside>
+
+  <main>
+    <!-- Preview first, fixed to 16:9 -->
+    <div class="card">
+      <label>Превью (16:9,YouTube cover)</label>
+      <div class="preview-wrap">
+        <div class="checker"></div>
+        <canvas id="cvs" width="1920" height="1080"></canvas>
+      </div>
+      <div class="mut" style="margin-top:6px">Экспорт идёт в исходном размере холста (например, 1920×1080).</div>
+    </div>
+
+<!-- Быстрый ввод текста + кнопка "⚙ Настроить" -->
+<div class="card">
+  <div class="row">
+    <textarea id="textBottom" placeholder="Введите текст…" style="flex:1 1 auto; min-height:60px"></textarea>
+  
+  </div>
+  
+  <div class="mut">Нажми "НАСТРОЙКИ" чтоб детально настроить стиль</div>
+</div>
+
+<!-- Сворачиваемая панель настроек -->
+<div class="card settings-collapsible" id="settingsPanel">
+  <div class="grid" id="settingsGrid" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px">
+
+<div class="col-12" style="display:none">
+  <label>Текст</label>
+  <textarea id="text">HORROR CURRENT</textarea>
+</div>
+
+
+<!-- ===== ВЕРХНЯЯ СТРОКА ===== -->
+<div class="col-12">
+  <div class="rowline">
+
+    <!-- Шрифт -->
+<!-- Шрифт (мини) -->
+<div class="chip">
+  <label>Шрифт</label>
+  <div class="row">
+    <select id="fontFamily" class="ff-mini">
+      <!-- системные -->
+      <option value="'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial">Inter / System</option>
+      <option value="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif">Impact</option>
+      <option value="'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif">Anton</option>
+      <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+      <option value="'Times New Roman', Times, serif">Times New Roman</option>
+      <option value="'Courier New', Courier, monospace">Courier New</option>
+      <option value="'Trebuchet MS', Tahoma, sans-serif">Trebuchet MS</option>
+
+      <!-- Google Fonts с кириллицей -->
+      <option value="'Montserrat', sans-serif" style="font-family:'Montserrat'">Montserrat</option>
+      <option value="'Oswald', sans-serif" style="font-family:'Oswald'">Oswald</option>
+      <option value="'Roboto Condensed', sans-serif" style="font-family:'Roboto Condensed'">Roboto Condensed</option>
+      <option value="'Playfair Display', serif" style="font-family:'Playfair Display'">Playfair Display</option>
+      <option value="'Russo One', sans-serif" style="font-family:'Russo One'">Russo One</option>
+      <option value="'Manrope', sans-serif" style="font-family:'Manrope'">Manrope</option>
+      <option value="'Rubik', sans-serif" style="font-family:'Rubik'">Rubik</option>
+      <option value="'Exo 2', sans-serif" style="font-family:'Exo 2'">Exo 2</option>
+      <option value="'Poiret One', cursive" style="font-family:'Poiret One'">Poiret One</option>
+      <option value="'Yeseva One', serif" style="font-family:'Yeseva One'">Yeseva One</option>
+      <option value="'Comfortaa', cursive" style="font-family:'Comfortaa'">Comfortaa</option>
+      <option value="'Lobster', cursive" style="font-family:'Lobster'">Lobster</option>
+      <option value="'Pacifico', cursive" style="font-family:'Pacifico'">Pacifico</option>
+    </select>
+  </div>
+</div>
+
+        
+      </div>
+    </div>
+
+    <!-- Стиль -->
+    <div class="chip">
+      <label>Стиль</label>
+      <div class="row">
+        <select id="fontStyle">
+          <option value="">Normal</option>
+          <option value="italic">Italic</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Вес -->
+    <div class="chip">
+      <label>Вес</label>
+      <div class="row">
+        <select id="fontWeight">
+          <option>400</option><option>500</option><option selected>700</option><option>800</option><option>900</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Размер -->
+    <div class="chip">
+      <label>Размер (px)</label>
+      <div class="row">
+        <input type="number" id="fontSize" value="180" min="4" max="1500" class="num-xs">
+        <label class="mut" style="margin-left:6px; margin-right:4px">Авто-fit</label>
+        <input type="checkbox" id="autoFit" checked style="width:14px;height:14px">
+      </div>
+    </div>
+
+    <!-- Плотность -->
+    <div class="chip">
+      <label>Плотность</label>
+      <div class="row">
+        <input type="number" id="lineHeight" value="1.08" min="0.6" max="3" step="0.05" class="num-xs">
+      </div>
+    </div>
+
+    <!-- Межбукв. -->
+    <div class="chip">
+      <label>Межбукв.</label>
+      <div class="row">
+        <input type="number" id="letterSpacing" value="0" min="-10" max="60" step="0.5" class="num-xs">
+      </div>
+    </div>
+
+    <!-- Выравн. -->
+    <div class="chip">
+      <label>Выравн.</label>
+      <div class="row">
+        <select id="align">
+          <option value="center" selected>Center</option>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== НИЖНЯЯ СТРОКА ===== -->
+<div class="col-12">
+  <div class="rowline">
+
+    <!-- Холст -->
+    <div class="chip">
+      <label>Холст W×H</label>
+      <div class="row">
+        <input type="number" id="cW" value="1920" min="128" max="8192" class="num-xs">
+        <input type="number" id="cH" value="1080" min="128" max="8192" class="num-xs">
+      </div>
+    </div>
+
+    <!-- Паддинги -->
+    <div class="chip">
+      <label>Паддинги X/Y</label>
+      <div class="row">
+        <input type="number" id="padX" value="120" min="0" max="1000" class="num-xs">
+        <input type="number" id="padY" value="100" min="0" max="1000" class="num-xs">
+      </div>
+    </div>
+
+    <!-- Экструд -->
+    <div class="chip">
+      <label>Экструд</label>
+      <div class="row">
+        <input type="number" id="extrude" value="0" min="0" max="80" class="num-xs">
+        <input type="number" id="extrudeAngle" value="45" min="0" max="360" class="num-xs">
+        <input type="color" id="extrudeColor" value="#000000">
+      </div>
+    </div>
+
+    <!-- Заливка -->
+    <div class="chip">
+      <label>Заливка</label>
+      <div class="row">
+        <select id="fillMode">
+          <option value="solid" selected>Color</option>
+          <option value="grad">Gradient</option>
+        </select>
+        <input type="color" id="fill1" value="#ffffff">
+        <input type="color" id="fill2" value="#00ffd5" style="display:none">
+        <input type="number" id="gradAngle" value="0" min="0" max="360" class="num-xs" style="display:none">
+      </div>
+    </div>
+
+    <!-- Обводка -->
+    <div class="chip">
+      <label>Обводка</label>
+      <div class="row">
+        <input type="number" id="strokeW" value="0" min="0" max="60" class="num-xs">
+        <input type="color" id="strokeC" value="#000000">
+      </div>
+    </div>
+
+    <!-- Тень -->
+    <div class="chip">
+      <label>Тень</label>
+      <div class="row">
+        <input type="number" id="shX" value="0" min="-200" max="200" class="num-xs">
+        <input type="number" id="shY" value="0" min="-200" max="200" class="num-xs">
+        <input type="number" id="shBlur" value="0" min="0" max="200" class="num-xs">
+        <input type="color" id="shC" value="#000000">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+        <div class="col-12">
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const $ = (s)=>document.querySelector(s);
+
+  // Canvas
+  const cvs = $("#cvs");
+  const ctx = cvs.getContext("2d");
+
+  // Все элементы UI
+  const els = {
+    text: $("#text"),
+    fontFamily: $("#fontFamily"),
+    fontFile: $("#fontFile"),
+    fontStyle: $("#fontStyle"),
+    fontWeight: $("#fontWeight"),
+    fontSize: $("#fontSize"),
+    autoFit: $("#autoFit"),
+    lineHeight: $("#lineHeight"),
+    letterSpacing: $("#letterSpacing"),
+    align: $("#align"),
+    cW: $("#cW"),
+    cH: $("#cH"),
+    padX: $("#padX"),
+    padY: $("#padY"),
+    extrude: $("#extrude"),
+    extrudeAngle: $("#extrudeAngle"),
+    extrudeColor: $("#extrudeColor"),
+    fillMode: $("#fillMode"),
+    fill1: $("#fill1"),
+    fill2: $("#fill2"),
+    gradAngle: $("#gradAngle"),
+    strokeW: $("#strokeW"),
+    strokeC: $("#strokeC"),
+    shX: $("#shX"),
+    shY: $("#shY"),
+    shBlur: $("#shBlur"),
+    shC: $("#shC"),
+    download: $("#download"),
+    copySettings: $("#copySettings"),
+    presetSearch: $("#presetSearch"),
+    presetList: document.getElementById("presetList"),
+    textBottom: $("#textBottom"),
+    toggleSettings: $("#toggleSettings"),
+    settingsPanel: document.getElementById("settingsPanel"),
+  };
+
+  function showGrad(show){
+    if(els.fill2) els.fill2.style.display = show ? "" : "none";
+    if(els.gradAngle) els.gradAngle.style.display = show ? "" : "none";
+  }
+
+  const state = { effects:{} };
+  window.T2P = { els, state, draw };
+
+  // ===== Утилиты отрисовки =====
+  
+  function fontString(sizePx){
+    const style = els.fontStyle?.value || "";
+    const weight = els.fontWeight?.value || "400";
+    const fam = els.fontFamily?.value || "Arial, sans-serif";
+    return `${style} ${weight} ${sizePx}px ${fam}`.trim();
+  }
+
+  function measureLineWidth(text, font, letterSpacing){
+    ctx.save();
+    ctx.font = font;
+    let w = 0;
+    for(let i=0;i<text.length;i++){
+      w += ctx.measureText(text[i]).width;
+      if(i<text.length-1) w += (parseFloat(letterSpacing)||0);
+    }
+    ctx.restore();
+    return w;
+  }
+
+  function drawOneLine(text, x, y, letterSpacing, mode){
+    let penX = x;
+    for(let i=0;i<text.length;i++){
+      const ch = text[i];
+      if(mode==="stroke" || mode==="strokeOnly"){
+        ctx.strokeText(ch, penX, y);
+        if(mode==="strokeOnly"){
+          penX += ctx.measureText(ch).width + letterSpacing;
+          continue;
+        }
+      }
+      if(mode!=="strokeOnly"){
+        ctx.fillText(ch, penX, y);
+      }
+      penX += ctx.measureText(ch).width + letterSpacing;
+    }
+  }
+
+  function fitBox(lines, W, padX, font, letterSpacing){
+    let widest = 0;
+    for(const line of lines){
+      widest = Math.max(widest, measureLineWidth(line, font, letterSpacing));
+    }
+    return widest <= (W - padX*2);
+  }
+
+  function autoFitFont(lines, W, padX, size, letterSpacing){
+    let lo=4, hi=1500, best=size;
+    for(let i=0;i<12;i++){
+      const mid=(lo+hi)/2;
+      const f=fontString(mid);
+      if(fitBox(lines,W,padX,f,letterSpacing)){ best=mid; lo=mid; } else { hi=mid; }
+    }
+    return Math.floor(best);
+  }
+
+  function createGradient(){
+    const ang=(parseFloat(els.gradAngle?.value)||0)*Math.PI/180;
+    const W=cvs.width,H=cvs.height,cx=W/2,cy=H/2,L=Math.max(W,H);
+    const x1=cx-Math.cos(ang)*L, y1=cy-Math.sin(ang)*L, x2=cx+Math.cos(ang)*L, y2=cy+Math.sin(ang)*L;
+    const g=ctx.createLinearGradient(x1,y1,x2,y2);
+    g.addColorStop(0,els.fill1?.value || "#fff");
+    g.addColorStop(1,els.fill2?.value || "#0ff");
+    return g;
+  }
+
+  // ===== Основная отрисовка =====
+  function draw(){
+    const W=Math.max(8,parseInt(els.cW?.value||"1920",10));
+    const H=Math.max(8,parseInt(els.cH?.value||"1080",10));
+    cvs.width=W; cvs.height=H;
+    ctx.clearRect(0,0,W,H);
+
+    const lines=(els.text?.value||"").split(/\r?\n/);
+    const padX=parseFloat(els.padX?.value)||0;
+    const padY=parseFloat(els.padY?.value)||0;
+    const align=els.align?.value||"center";
+    let size=parseFloat(els.fontSize?.value)||180;
+    const letterSpacing=parseFloat(els.letterSpacing?.value)||0;
+    const lineHeight=parseFloat(els.lineHeight?.value)||1.08;
+
+    if(els.autoFit && els.autoFit.checked){
+      size=Math.min(size, autoFitFont(lines,W,padX,size,letterSpacing));
+    }
+
+    const font=fontString(size);
+    const totalH=lines.length*size*lineHeight;
+    const yStart=Math.round((H-totalH)/2)+padY+size;
+
+    let baseX;
+    if(align==="left") baseX=padX;
+    else if(align==="right") baseX=W-padX;
+    else baseX=W/2;
+
+    const metrics=lines.map(t=>({ text:t, width:measureLineWidth(t,font,letterSpacing) }));
+    function xFor(width){
+      if(align==="left") return baseX;
+      if(align==="right") return baseX-width;
+      return baseX-width/2;
+    }
+
+    // Свечение (неон)
+    if(state.effects.outerGlow){
+      ctx.save();
+      ctx.font=font;
+      ctx.shadowColor=state.effects.glowColor || els.shC?.value || "#000";
+      ctx.shadowBlur=state.effects.glowBlur || 40;
+      ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
+      ctx.fillStyle = (els.fillMode?.value==="grad") ? createGradient() : (els.fill1?.value || "#fff");
+      const passes=Math.max(1,state.effects.glowPasses||1);
+      for(let p=0;p<passes;p++){
+        for(let i=0;i<metrics.length;i++){
+          const m=metrics[i];
+          drawOneLine(m.text,xFor(m.width),yStart+i*size*lineHeight,letterSpacing,"fill");
+        }
+      }
+      ctx.restore();
+    }
+
+    // Глитч-слои
+    if(state.effects.glitch && state.effects.layers){
+      ctx.save();
+      ctx.font=font;
+      ctx.shadowColor="transparent";
+      for(const layer of state.effects.layers){
+        ctx.fillStyle=layer.color||"#00ffff";
+        for(let i=0;i<metrics.length;i++){
+          const m=metrics[i];
+          drawOneLine(m.text,xFor(m.width)+(layer.x||0),yStart+i*size*lineHeight+(layer.y||0),letterSpacing,"fill");
+        }
+      }
+      ctx.restore();
+    }
+
+    // Экструд (объём)
+    const exDepth=parseInt(els.extrude?.value||0,10);
+    if(exDepth>0){
+      const ang=(parseFloat(els.extrudeAngle?.value)||0)*Math.PI/180;
+      const exColor=els.extrudeColor?.value||"#000";
+      ctx.save();
+      ctx.font=font;
+      ctx.shadowColor="transparent";
+      ctx.fillStyle=exColor;
+      for(let d=exDepth; d>0; d--){
+        const ox=Math.round(Math.cos(ang)*d), oy=Math.round(Math.sin(ang)*d);
+        for(let i=0;i<metrics.length;i++){
+          const m=metrics[i];
+          drawOneLine(m.text,xFor(m.width)+ox,yStart+i*size*lineHeight+oy,letterSpacing,"fill");
+        }
+      }
+      ctx.restore();
+    }
+
+    // Тени / обводка / заливка
+    ctx.shadowOffsetX=parseFloat(els.shX?.value)||0;
+    ctx.shadowOffsetY=parseFloat(els.shY?.value)||0;
+    ctx.shadowBlur=Math.max(0,parseFloat(els.shBlur?.value)||0);
+    ctx.shadowColor=els.shC?.value||"#000";
+
+    const strokeW=Math.max(0,parseFloat(els.strokeW?.value)||0);
+    if(strokeW>0){
+      ctx.save();
+      ctx.font=font;
+      ctx.lineJoin="round";
+      ctx.lineWidth=strokeW;
+      ctx.strokeStyle=els.strokeC?.value||"#000";
+      for(let i=0;i<metrics.length;i++){
+        const m=metrics[i];
+        drawOneLine(m.text,xFor(m.width),yStart+i*size*lineHeight,letterSpacing,"strokeOnly");
+      }
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.font=font;
+    ctx.fillStyle = (els.fillMode?.value==="grad") ? createGradient() : (els.fill1?.value || "#fff");
+    for(let i=0;i<metrics.length;i++){
+      const m=metrics[i];
+      drawOneLine(m.text,xFor(m.width),yStart+i*size*lineHeight,letterSpacing,"fill");
+    }
+    ctx.restore();
+    ctx.shadowColor="transparent";
+  }
+
+  // ===== Пресеты =====
+  function solid(c){ els.fillMode.value="solid"; showGrad(false); els.fill1.value=c; }
+  function gradSet(c1,c2,ang){ els.fillMode.value="grad"; showGrad(true); els.fill1.value=c1; els.fill2.value=c2; els.gradAngle.value=String(ang||0); }
+
+  window.presets = {
+    horror(){
+      els.fontFamily.value="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif";
+      els.fontWeight.value="900";
+      els.fontStyle.value="";
+      els.letterSpacing.value="-1";
+      gradSet("#ff1b1b","#2b0000",90);
+      els.strokeW.value="6";
+      els.strokeC.value="#000000";
+      els.shX.value="0"; els.shY.value="14"; els.shBlur.value="28"; els.shC.value="#000000";
+      els.extrude.value="6"; els.extrudeAngle.value="95"; els.extrudeColor.value="#2b0000";
+      state.effects={glitch:true,layers:[{x:-2,y:0,color:"#2ef0ff"},{x:2,y:0,color:"#ff007a"}]};
+      draw();
+    },
+    neon(){
+      els.fontFamily.value="'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif";
+      els.fontWeight.value="800";
+      els.letterSpacing.value="1";
+      solid("#ffffff");
+      els.strokeW.value="3";
+      els.strokeC.value="#ffffff";
+      els.shX.value="0"; els.shY.value="0"; els.shBlur.value="42"; els.shC.value="#ff3df2";
+      els.extrude.value="0";
+      state.effects={outerGlow:true,glowColor:"#2af4ff",glowBlur:60,glowPasses:2};
+      draw();
+    },
+    retro(){
+      els.fontFamily.value="Georgia, 'Times New Roman', serif";
+      els.fontWeight.value="700";
+      els.letterSpacing.value="0";
+      gradSet("#ffd36e","#ff6a00",0);
+      els.strokeW.value="4";
+      els.strokeC.value="#6b2c00";
+      els.shX.value="0"; els.shY.value="10"; els.shBlur.value="18"; els.shC.value="#2a1400";
+      els.extrude.value="8"; els.extrudeAngle.value="110"; els.extrudeColor.value="#7b3f00";
+      state.effects={};
+      draw();
+    },
+    minimal(){
+      els.fontFamily.value="'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      els.fontWeight.value="700";
+      els.letterSpacing.value="0";
+      solid("#ffffff");
+      els.strokeW.value="2";
+      els.strokeC.value="#000000";
+      els.shX.value="0"; els.shY.value="0"; els.shBlur.value="0"; els.shC.value="#000000";
+      els.extrude.value="0";
+      state.effects={};
+      draw();
+    },
+    ice(){
+      els.fontFamily.value="'Trebuchet MS', Tahoma, sans-serif";
+      els.fontWeight.value="800";
+      els.letterSpacing.value="1";
+      gradSet("#eaf7ff","#46b9ff",90);
+      els.strokeW.value="3";
+      els.strokeC.value="#0b2a44";
+      els.shX.value="0"; els.shY.value="12"; els.shBlur.value="22"; els.shC.value="#0b1a2a";
+      els.extrude.value="10"; els.extrudeAngle.value="80"; els.extrudeColor.value="#1b4a6b";
+      state.effects={metallic:true};
+      draw();
+    }
+  };
+
+  window.presetsMeta = {
+    horror:{title:"Horror / Glitch",emoji:"🩸",desc:"Красно-чёрный градиент, смещения, тяжёлая тень"},
+    neon:{title:"Neon Cyberpunk",emoji:"🌌",desc:"Белый + неоновое свечение"},
+    retro:{title:"Retro 70s",emoji:"🕰",desc:"Тёплый градиент, мягкая тень, объём"},
+    minimal:{title:"Minimalism",emoji:"⚫",desc:"Чистый белый, тонкая обводка"},
+    ice:{title:"Ice / Steel",emoji:"🧊",desc:"Холодный градиент, металл"}
+  };
+
+  // ===== Рендер списка пресетов =====
+  function renderPresetButtons(){
+  const list = els.presetList; if(!list) return;
+  const search = (els.presetSearch?.value || "").toLowerCase();
+
+  list.innerHTML = "";
+
+  // будем хранить активный id тут:
+  window.__activePresetId = window.__activePresetId || null;
+
+  const meta = window.presetsMeta || {};
+  Object.keys(window.presets).sort().forEach(id=>{
+    const m = meta[id] || {};
+    const title = (m.title || id);            // только НАЗВАНИЕ
+    if (search && !title.toLowerCase().includes(search)) return;
+
+    const btn = document.createElement("button");
+    btn.className = "preset-btn";
+    btn.textContent = title;                  // без описаний и эмодзи
+
+    if (window.__activePresetId === id) btn.classList.add("active");
+
+    btn.addEventListener("click", ()=>{
+      const fn = window.presets[id];
+      if (typeof fn === "function") {
+        fn();
+        window.__activePresetId = id;        // запоминаем активный
+      }
+      // подсветка active
+      list.querySelectorAll(".preset-btn").forEach(b=> b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    list.appendChild(btn);
+  });
+}
+
+  // ===== События UI =====
+  els.fillMode && els.fillMode.addEventListener("change", ()=> showGrad(els.fillMode.value==="grad"));
+
+  // Live-редро для почти всех контролов
+  (function wireLiveRedraw(){
+    const redraw = ()=> draw();
+    const skip = new Set(["download","copySettings","fontFile","presetSearch","presetList","toggleSettings","textBottom"]);
+    Object.entries(els).forEach(([k,el])=>{
+      if(!el || skip.has(k) || !el.addEventListener) return;
+      el.addEventListener("input", redraw);
+      el.addEventListener("change", redraw);
+    });
+  })();
+
+  // Загрузка пользовательского шрифта
+  els.fontFile && els.fontFile.addEventListener("change", async (e)=>{
+    const f = e.target.files?.[0]; if(!f) return;
+    const data = await f.arrayBuffer();
+    const fam = "UserFont_" + Math.random().toString(36).slice(2,7);
+    const font = new FontFace(fam, data);
+    await font.load();
+    document.fonts.add(font);
+    const opt = document.createElement("option");
+    opt.value = `'${fam}', ${els.fontFamily.value}`;
+    opt.textContent = "User • " + (f.name || "Custom font");
+    els.fontFamily.appendChild(opt);
+    els.fontFamily.value = opt.value;
+    draw();
+  });
+
+  els.copySettings && els.copySettings.addEventListener("click", ()=>{
+    const values = {};
+    Object.entries(els).forEach(([k,el])=>{
+      if(el && "value" in el) values[k]=el.value;
+    });
+    const payload = { values, state };
+    navigator.clipboard.writeText(JSON.stringify(payload,null,2)).then(()=>alert("Скопировано в буфер."));
+  });
+
+  // Синхронизация нижнего поля с «Текст»
+  if(els.text && els.textBottom){
+    els.textBottom.value = els.text.value || "";
+    els.textBottom.addEventListener("input", ()=>{
+      els.text.value = els.textBottom.value;
+      draw();
+    });
+    els.text.addEventListener("input", ()=>{
+      if(els.textBottom.value !== els.text.value){
+        els.textBottom.value = els.text.value;
+      }
+    });
+  }
+
+  // Тоггл панели настроек + запоминание состояния
+  const panel = els.settingsPanel;
+  const STORAGE_KEY = "t2p_settings_open";
+  const setOpen = (open)=>{
+    if(!panel) return;
+    panel.classList.toggle("open", !!open);
+    try{ localStorage.setItem(STORAGE_KEY, open ? "1" : "0"); }catch(_){}
+  };
+  // восстановить состояние
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved==="1") setOpen(true);
+  }catch(_){}
+  // кнопка
+  els.toggleSettings && els.toggleSettings.addEventListener("click", ()=>{
+    setOpen(!panel.classList.contains("open"));
+    if(panel.classList.contains("open")){
+      const y = panel.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top:y, behavior:"smooth" });
+    }
+  });
+
+  // Старт
+  function init(){
+    renderPresetButtons();
+    draw();
+  }
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<!-- Levakand additive JS: bg toggle, export, default horror -->
+<script>
+(function(){
+  const $ = s=>document.querySelector(s);
+  const cvs = $("#cvs");
+  if(!cvs) return;
+  const checker = document.querySelector(".preview-wrap .checker") || document.querySelector(".checker");
+  const textArea = $("#text");
+
+  // 1) Background toggle (default: transparent)
+  function setPreviewBg(mode){
+    if(!checker) return;
+    checker.style.display = (mode === "transparent") ? "block" : "none";
+    if(mode === "white"){
+      checker.style.display = "none";
+    }
+  }
+  setPreviewBg("transparent");
+  document.querySelectorAll('input[name="lvk_bg"]').forEach(r=>{
+    r.addEventListener("change", e=> setPreviewBg(e.target.value));
+  });
+
+  // 2) Download popover + export
+  const pop = $("#lvkDlPop");
+  if(pop){
+    pop.querySelector(".lvk-btn").addEventListener("click", ()=> pop.classList.toggle("lvk-open"));
+    document.addEventListener("click",(e)=>{ if(!e.target.closest("#lvkDlPop")) pop.classList.remove("lvk-open"); });
+  }
+  const transparentChk = $("#lvkTransparent");
+  const bgRadios = document.querySelectorAll('input[name="lvk_bg"]'); // white/black/transparent
+
+document.querySelectorAll('input[name="lvk_ftype"]').forEach(r=>{
+  r.addEventListener("change",(e)=>{
+    const ftype = e.target.value;
+    const allow = ftype !== "jpeg";
+
+    if (transparentChk){
+      transparentChk.disabled = !allow;
+      if (!allow) transparentChk.checked = false;
+    }
+
+    // запретим выбирать "transparent" у JPEG
+    bgRadios.forEach(radio=>{
+      const isTrans = radio.value === "transparent";
+      radio.disabled = (!allow && isTrans);
+      // если было выбрано transparent — переключаем на white
+      if (!allow && isTrans && radio.checked){
+        const white = document.querySelector('input[name="lvk_bg"][value="white"]') || bgRadios[0];
+        white.checked = true;
+        setPreviewBg && setPreviewBg("white");
+      }
+    });
+
+    // показать/скрыть шахматку
+    if (typeof checker !== "undefined"){
+      checker.style.display = (allow && transparentChk && transparentChk.checked) ? "block" : "none";
+    }
+  });
+});
+// начальная синхронизация
+(() => {
+  const initType = document.querySelector('input[name="lvk_ftype"]:checked')?.value || "png";
+  document.querySelectorAll('input[name="lvk_ftype"]').forEach(r=>{
+    if (r.value === initType) r.dispatchEvent(new Event("change"));
+  });
+})();
+
+
+  // 3) Default preset: HORROR on load
+  // Wait for fonts/presets to be ready
+  const runHorror = ()=>{
+    try{
+      if(window.presets && typeof window.presets.horror === "function"){
+        window.presets.horror();
+      }
+    }catch(e){/* ignore */}
+  };
+  if (document.readyState === "complete" || document.readyState === "interactive"){
+    setTimeout(runHorror, 50);
+  } else {
+    document.addEventListener("DOMContentLoaded", ()=> setTimeout(runHorror, 50));
+  }
+})();
+</script>
+<script src="presets_addon.js"></script>
+<script>
+(function(){
+  const btn = document.getElementById('lvkDoDownload');
+  if(!btn) return;
+
+  const cvs = document.getElementById('cvs');
+  const transparentChk = document.getElementById('lvkTransparent');
+  const ftypeRadios = document.querySelectorAll('input[name="lvk_ftype"]'); // png/jpeg/svg
+  const bgRadios = document.querySelectorAll('input[name="lvk_bg"]');       // white/black/transparent
+
+  function getFtype(){
+    const r = [...ftypeRadios].find(r=>r.checked);
+    return r ? r.value : 'png';
+  }
+  function getBg(){
+    const r = [...bgRadios].find(r=>r.checked);
+    return r ? r.value : 'transparent';
+  }
+  function fileName(){
+    const dt = new Date();
+    const pad = n=>String(n).padStart(2,'0');
+    return `levakand_${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}_${pad(dt.getHours())}${pad(dt.getMinutes())}${pad(dt.getSeconds())}`;
+  }
+
+  function canvasWithBackground(srcCanvas, bgMode){
+    // Если нужен фон (для JPEG или явно выбран white/black), кладём исходный канвас на подложку
+    if(bgMode === 'transparent') return srcCanvas;
+
+    const out = document.createElement('canvas');
+    out.width = srcCanvas.width;
+    out.height = srcCanvas.height;
+    const ctx = out.getContext('2d');
+
+    ctx.save();
+    ctx.fillStyle = (bgMode === 'black') ? '#000' : '#fff';
+    ctx.fillRect(0,0,out.width,out.height);
+    ctx.restore();
+
+    ctx.drawImage(srcCanvas, 0, 0);
+    return out;
+  }
+
+  async function download(){
+    const type = getFtype(); // 'png' | 'jpeg' | 'svg'
+    let bg = getBg();
+
+    // Логика прозрачности/фона:
+    // - PNG: если включён чекбокс "Прозрачный", игнорируем bg и отдаём прозрачный.
+    // - JPEG: всегда непрозрачный, используем white/black (transparent недоступен).
+    const wantTransparent = transparentChk && transparentChk.checked && type !== 'jpeg';
+    if(wantTransparent) bg = 'transparent';
+    if(type === 'jpeg' && bg === 'transparent') bg = 'white';
+
+    // Готовим канвас под экспорт
+    const src = cvs; // уже отрисованный превью-холст 1920x1080
+    const expCanvas = canvasWithBackground(src, type === 'png' ? (wantTransparent ? 'transparent' : bg) : bg);
+
+    // Экспорт
+    if(type === 'png'){
+      // Сохраняем альфу (если прозрачный), иначе — залитая подложка
+      expCanvas.toBlob((blob)=>{
+        const a = document.createElement('a');
+        a.download = `${fileName()}.png`;
+        a.href = URL.createObjectURL(blob);
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }, 'image/png');
+    } else if(type === 'jpeg'){
+      // JPEG без альфы; можно варьировать качество (0.92 по умолчанию)
+      const quality = 0.92;
+      expCanvas.toBlob((blob)=>{
+        const a = document.createElement('a');
+        a.download = `${fileName()}.jpg`;
+        a.href = URL.createObjectURL(blob);
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }, 'image/jpeg', quality);
+    } else if(type === 'svg'){
+      // Упрощённо: упакуем растровый результат в SVG-контейнер (чтобы кнопка не «молчала»).
+      // Векторизация текста тут не выполняется.
+      const dataURL = expCanvas.toDataURL('image/png');
+      const w = expCanvas.width, h = expCanvas.height;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+          <image href="${dataURL}" x="0" y="0" width="${w}" height="${h}"/>
+        </svg>
+      `.trim();
+      const blob = new Blob([svg], {type:'image/svg+xml'});
+      const a = document.createElement('a');
+      a.download = `${fileName()}.svg`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  }
+
+  btn.addEventListener('click', download);
+})();
+</script>
+<script>
+(function(){
+  const addBtn = document.getElementById('lvkAddBgBtn');
+  const fileIn = document.getElementById('lvkAddBg');
+  const wrap   = document.querySelector('.preview-wrap');
+  if(!addBtn || !fileIn || !wrap) return;
+
+  // Базовые стили под фото-фон
+  Object.assign(wrap.style, {
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat'
+  });
+
+  // Хелпер: при любом событии UI снова прячем сетку, если есть фото
+  function keepCheckerHidden(){
+    if (!wrap.classList.contains('has-user-bg')) return;
+    const checker = wrap.querySelector('.checker');
+    if (checker) checker.style.display = 'none';
+  }
+
+  // Подстраховка: если другие обработчики меняют фон/тип — прячем сетку
+  const rehideTargets = [
+    ...document.querySelectorAll('input[name="lvk_bg"]'),
+    ...document.querySelectorAll('input[name="lvk_ftype"]'),
+    document.getElementById('lvkTransparent')
+  ].filter(Boolean);
+  rehideTargets.forEach(el=>{
+   ['change','input','click'].forEach(ev=> el.addEventListener(ev, keepCheckerHidden));
+  });
+
+  addBtn.addEventListener('click', ()=> fileIn.click());
+
+  fileIn.addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      wrap.style.backgroundImage = `url("${ev.target.result}")`;
+      wrap.classList.add('has-user-bg');  // включает CSS-правило с !important
+      keepCheckerHidden();                 // на всякий случай прячем сразу
+    };
+    reader.readAsDataURL(f);
+  });
+
+  // На старте: если фото уже стоит (после перезагрузки и т.п.)
+  keepCheckerHidden();
+})();
+</script>
+<script>
+(function(){
+  const cvs  = document.getElementById('cvs');
+  const wrap = document.querySelector('.preview-wrap') || (cvs && cvs.parentElement);
+  if(!cvs || !wrap || !window.T2P || typeof window.T2P.draw!=='function'){ 
+    console.warn('[T2P transform] canvas/T2P not ready'); 
+    return; 
+  }
+  const ctx  = cvs.getContext('2d');
+  const els  = window.T2P.els || {};
+  const state= (window.T2P.state = Object.assign({offsetX:0, offsetY:0}, window.T2P.state||{}));
+  const tDraw= window.T2P.draw;   // << ВАЖНО: используем T2P.draw, а не window.draw
+
+  // --- смещение текста: патчим fill/stroke один раз ---
+  if (!ctx.__t2pMovePatched){
+    const _fill = ctx.fillText.bind(ctx);
+    const _stroke = ctx.strokeText.bind(ctx);
+    ctx.fillText  = (t,x,y,mw)=>_fill(t, x+(state.offsetX||0), y+(state.offsetY||0), mw);
+    ctx.strokeText= (t,x,y,mw)=>_stroke(t, x+(state.offsetX||0), y+(state.offsetY||0), mw);
+    ctx.__t2pMovePatched = true;
+  }
+
+  // --- утилиты ---
+  function toCanvasXY(clientX, clientY){
+    const r = cvs.getBoundingClientRect();
+    const sx = cvs.width / r.width, sy = cvs.height / r.height;
+    return { x:(clientX - r.left)*sx, y:(clientY - r.top)*sy };
+  }
+  function fontString(px){
+    const style  = els.fontStyle?.value || '';
+    const weight = els.fontWeight?.value || '400';
+    const fam    = els.fontFamily?.value || 'Arial, sans-serif';
+    return `${style} ${weight} ${px}px ${fam}`.trim();
+  }
+  function measureLineWidth(text, font, letterSpacing){
+    ctx.save(); ctx.font = font; let w=0;
+    const ls = parseFloat(els.letterSpacing?.value||letterSpacing||0) || 0;
+    for(let i=0;i<text.length;i++){
+      w += ctx.measureText(text[i]).width;
+      if(i<text.length-1) w += ls;
+    }
+    ctx.restore(); return w;
+  }
+  function getTextBox(){
+    const W=cvs.width, H=cvs.height;
+    const lines=(els.text?.value||'').split(/\r?\n/);
+    const padX=parseFloat(els.padX?.value)||0;
+    const padY=parseFloat(els.padY?.value)||0;
+    const align=els.align?.value||'center';
+    const size =parseFloat(els.fontSize?.value)||180;
+    const lineHeight=parseFloat(els.lineHeight?.value)||1.08;
+    const letterSpacing=parseFloat(els.letterSpacing?.value)||0;
+    const font=fontString(size);
+
+    const widths=lines.map(t=>measureLineWidth(t,font,letterSpacing));
+    const maxW=Math.max(1,...widths);
+    const totalH=lines.length*size*lineHeight;
+
+    let baseX;
+    if(align==='left')  baseX = padX + (state.offsetX||0);
+    else if(align==='right') baseX = W - padX + (state.offsetX||0);
+    else baseX = W/2 + (state.offsetX||0);
+    const xFor=(w)=> align==='left' ? baseX : (align==='right' ? baseX - w : baseX - w/2);
+    const yStart = Math.round((H-totalH)/2) + padY + size + (state.offsetY||0);
+
+    return {
+      left: xFor(maxW),
+      top:  yStart - size,
+      width: maxW,
+      height: lines.length*size*lineHeight,
+      size
+    };
+  }
+  function pointInBox(p,b){ return p.x>=b.left && p.x<=b.left+b.width && p.y>=b.top && p.y<=b.top+b.height; }
+
+  // --- рамка + ручки ---
+  const box = document.createElement('div');
+  Object.assign(box.style,{
+    position:'absolute', border:'2px solid #4da3ff', borderRadius:'8px',
+    boxShadow:'0 8px 24px rgba(0,0,0,.15)', zIndex:5, display:'none',
+    pointerEvents:'auto', background:'transparent'
+  });
+  wrap.appendChild(box);
+  const mkHandle=(pos)=>{ const h=document.createElement('div'); h.dataset.pos=pos;
+    Object.assign(h.style,{position:'absolute',width:'12px',height:'12px',borderRadius:'50%',
+      background:'#fff',border:'2px solid #4da3ff',boxSizing:'border-box',
+      cursor:(pos==='nw'||pos==='se')?'nwse-resize':'nesw-resize'}); box.appendChild(h); return h; };
+  const hw=mkHandle('nw'), he=mkHandle('ne'), hs=mkHandle('se'), hz=mkHandle('sw');
+  function placeHandles(){ const pad=-7;
+    hw.style.left=pad+'px'; hw.style.top=pad+'px';
+    he.style.right=pad+'px'; he.style.top=pad+'px';
+    hs.style.right=pad+'px'; hs.style.bottom=pad+'px';
+    hz.style.left=pad+'px'; hz.style.bottom=pad+'px';
+  }
+  function syncBox(){
+    const r = cvs.getBoundingClientRect();
+    const sx = r.width/cvs.width, sy = r.height/cvs.height;
+    const b = getTextBox();
+    if(!isFinite(b.left+b.top+b.width+b.height) || b.width<2 || b.height<2){ box.style.display='none'; return; }
+    Object.assign(box.style,{
+      left:(b.left*sx)+'px', top:(b.top*sy)+'px',
+      width:(b.width*sx)+'px', height:(b.height*sy)+'px'
+    });
+    placeHandles();
+  }
+
+  // перехватываем T2P.draw, чтобы каждый раз обновлять рамку
+  window.T2P.draw = function(){ const r = tDraw.apply(this, arguments); syncBox(); return r; };
+
+  // --- показать рамку только при клике по тексту, скрыть по клику вне превью ---
+  cvs.addEventListener('mousedown', (e)=>{
+    const p = toCanvasXY(e.clientX, e.clientY);
+    const b = getTextBox();
+    if (pointInBox(p,b)) { box.style.display='block'; startDrag(e); }
+    else { box.style.display='none'; }
+  });
+  document.addEventListener('mousedown', (e)=>{ if (!wrap.contains(e.target)) box.style.display='none'; });
+
+  // --- перетаскивание текста ---
+  let dragging=false, last=null;
+  function startDrag(e){
+    dragging=true;
+    last=toCanvasXY(e.clientX, e.clientY);
+    e.preventDefault();
+  }
+  box.addEventListener('mousedown', (e)=>{ if(e.target===box) startDrag(e); });
+  window.addEventListener('mousemove', (e)=>{
+    if(!dragging) return;
+    const p=toCanvasXY(e.clientX, e.clientY);
+    state.offsetX += p.x - last.x;
+    state.offsetY += p.y - last.y;
+    last=p; window.T2P.draw(); e.preventDefault();
+  });
+  window.addEventListener('mouseup', ()=> dragging=false);
+
+  // --- масштабирование за углы: меняем fontSize и перерисовываем ---
+  let resizing=null, start=null;
+  [hw,he,hs,hz].forEach(h=>{
+    h.addEventListener('mousedown', (e)=>{
+      resizing=h.dataset.pos;
+      const b=getTextBox();
+      start={ mouse:toCanvasXY(e.clientX,e.clientY), width:b.width, size:b.size };
+      if(els.autoFit && els.autoFit.checked) els.autoFit.checked=false; // чтобы не мешал
+      e.stopPropagation(); e.preventDefault();
+    });
+  });
+  window.addEventListener('mousemove', (e)=>{
+    if(!resizing || !start) return;
+    const p=toCanvasXY(e.clientX,e.clientY);
+    let dW=0;
+    if(resizing==='ne' || resizing==='se') dW = (p.x - start.mouse.x);
+    else dW = -(p.x - start.mouse.x);
+    const newW = Math.max(10, start.width + dW);
+    const k = newW / Math.max(1, start.width);
+    const newSize = Math.max(4, Math.min(1500, Math.round(start.size * k)));
+    if (els.fontSize) els.fontSize.value = String(newSize);
+    window.T2P.draw(); e.preventDefault();
+  });
+  window.addEventListener('mouseup', ()=>{ resizing=null; start=null; });
+
+  // двойной клик по рамке — сброс позиции
+  box.addEventListener('dblclick', ()=>{ state.offsetX=0; state.offsetY=0; window.T2P.draw(); });
+
+  // первичный вызов
+  setTimeout(()=> window.T2P.draw(), 60);
+})();
+</script>
+<script>
+(function(){
+  const $ = s=>document.querySelector(s);
+  const wrap = $('.preview-wrap');
+  const checker = $('.preview-wrap .checker');
+  const cvs = $('#cvs');
+  if(!wrap || !cvs || !window.T2P){ return; }
+
+  const els = window.T2P.els || {};
+  const draw = window.T2P.draw || (()=>{});
+
+  // 1) Красивые стили сегмент-переключателя (однократно)
+  if (!document.getElementById('lvk-aspect-css')){
+    const css = document.createElement('style');
+    css.id = 'lvk-aspect-css';
+    css.textContent = `
+      .lvk-aspect{display:flex;align-items:center;gap:8px;margin-left:12px}
+      .lvk-seg{display:inline-flex;background:#0e1320;border:1px solid #2a3552;border-radius:12px;overflow:hidden}
+      .lvk-seg button{appearance:none;border:0;background:transparent;color:#d9e7ff;
+        padding:6px 10px;font-weight:800;letter-spacing:.2px;cursor:pointer}
+      .lvk-seg button.active{background:linear-gradient(90deg,#24d5a1,#69e3f7);color:#06141f}
+      .lvk-seg button:not(.active):hover{background:#151c2e}
+    `;
+    document.head.appendChild(css);
+  }
+
+  // 2) Вставляем сегмент в топбар рядом с «Фон:»
+  const topRow = document.querySelector('.lvk-row.lvk-bg');
+  const holder = document.createElement('div');
+  holder.className = 'lvk-aspect';
+  holder.innerHTML = `
+    <strong style="margin-right:4px">Формат:</strong>
+    <div class="lvk-seg" id="lvkAspectSeg">
+      <button type="button" data-mode="16:9">YouTube 16:9</button>
+      <button type="button" data-mode="9:16">Shorts 9:16</button>
+    </div>
+  `;
+  if (topRow && topRow.parentElement) topRow.parentElement.insertBefore(holder, topRow.nextSibling);
+
+  const seg = document.getElementById('lvkAspectSeg');
+  const btn169 = seg.querySelector('[data-mode="16:9"]');
+  const btn916 = seg.querySelector('[data-mode="9:16"]');
+
+  // 3) Применение формата
+  const DEFAULT_LANDSCAPE_W = 1920, DEFAULT_LANDSCAPE_H = 1080; // твой текущий YouTube размер :contentReference[oaicite:3]{index=3}
+  const DEFAULT_SHORTS_W = 1080, DEFAULT_SHORTS_H = 1920;
+
+  function setActive(mode){
+    seg.querySelectorAll('button').forEach(b=> b.classList.toggle('active', b.dataset.mode===mode));
+  }
+
+  function applyAspect(mode, {remember=true} = {}){
+    if (mode === '9:16'){
+      // визуально меньше
+      wrap.style.aspectRatio = '9 / 16';
+      wrap.style.maxWidth = '420px';      // короче и уже для Shorts (меньше чем 720px) :contentReference[oaicite:4]{index=4}
+      if (els.cW && els.cH){
+        els.cW.value = String(DEFAULT_SHORTS_W);
+        els.cH.value = String(DEFAULT_SHORTS_H);
+      }
+    } else {
+      wrap.style.aspectRatio = '16 / 9';
+      wrap.style.maxWidth = '720px';      // как у тебя было изначально :contentReference[oaicite:5]{index=5}
+      if (els.cW && els.cH){
+        els.cW.value = String(DEFAULT_LANDSCAPE_W);
+        els.cH.value = String(DEFAULT_LANDSCAPE_H);
+      }
+    }
+    if (checker){ checker.style.inset='0'; checker.style.borderRadius='12px'; }
+    setActive(mode);
+    draw();
+    if (remember){
+      try{ localStorage.setItem('t2p_aspect_mode', mode); }catch(_){}
+    }
+  }
+
+  // 4) Логика кликов
+  seg.addEventListener('click', (e)=>{
+    const b = e.target.closest('button[data-mode]');
+    if (!b) return;
+    applyAspect(b.dataset.mode);
+  });
+
+  // 5) Инициализация: по умолчанию оставляем твой текущий YouTube-вариант.
+  // Если раньше уже выбирали — восстановим из памяти.
+  let saved = null;
+  try{ saved = localStorage.getItem('t2p_aspect_mode'); }catch(_){}
+  let initialMode = '16:9';
+  if (saved === '9:16' || saved === '16:9'){
+    initialMode = saved;
+  } else {
+    // Если пользователь уже сменил размеры вручную — уважаем текущее соотношение
+    const w = parseInt(els.cW?.value || cvs.width, 10);
+    const h = parseInt(els.cH?.value || cvs.height, 10);
+    const isPortrait = (w>0 && h>0) ? (h/w > 1.2) : false;
+    initialMode = isPortrait ? '9:16' : '16:9';
+  }
+  applyAspect(initialMode, {remember:false});
+})();
+</script>
+<script id="ovl-js">
+(function(){
+  const list = document.getElementById('presetList');
+  if(!list) return;
+
+  // 1) Панель «Оверлеи»
+  if(!document.getElementById('ovlPanel')){
+    const block = document.createElement('div');
+    block.id = 'ovlPanel';
+    block.className = 'ovl-wrap';
+    block.innerHTML = '<h1 class="ovl-title">✨ БЕСПЛАТНЫЕ ОВЕРЛЕИ</h1><div class="ovl-grid" id="ovlGrid"></div>';
+    list.after(block);
+  }
+  const grid = document.getElementById('ovlGrid');
+
+  // 2) Слой под канвасом (за текстом)
+  const wrap = document.querySelector('.preview-wrap');
+  if(!wrap) return;
+  const cs = getComputedStyle(wrap);
+  if(cs.position === 'static') wrap.style.position = 'relative';
+
+  let ovl = document.getElementById('lvkOverlay');
+  if(!ovl){
+    ovl = document.createElement('div');
+    ovl.id = 'lvkOverlay';
+    ovl.style.position = 'absolute';
+    ovl.style.inset = '0';
+    ovl.style.pointerEvents = 'none';
+    ovl.style.zIndex = '0';              // ниже канваса (канвас у тебя z-index:1)
+    wrap.prepend(ovl);                   // гарантированно под canvas
+  }
+
+  // 3) Твои файлы (латиница), русские названия в UI. Ровно как в скрине папки.
+  const base = 'assets/overlays/';
+  const overlays = [
+    {id:'vinetka',    name:'ВИНЬЕТКА',      file:'vinetka.png',    blend:'multiply', opacity:.9,  repeat:'repeat'},
+    {id:'whitesmoke', name:'БЕЛЫЙ ДЫМ',     file:'whitesmoke.png', blend:'screen',   opacity:.6,  repeat:'repeat'},
+    {id:'dim',        name:'ДЫМ',           file:'dim.png',        blend:'screen',   opacity:.6,  repeat:'repeat'},
+    {id:'treski',     name:'ТРЕСКИ',        file:'treski.png',     blend:'screen',   opacity:.5,  repeat:'repeat'},
+    {id:'scr',        name:'ЦАРАПИНЫ',      file:'caraoini.png',   blend:'screen',   opacity:.6,  repeat:'repeat'},
+    {id:'videopl',    name:'ВИДЕОПЛЕНКА',   file:'videoplenka.png',blend:'overlay',  opacity:.7,  repeat:'repeat'},
+    {id:'plenka',     name:'ПЛЕНКА',        file:'plenka.png',     blend:'overlay',  opacity:.7,  repeat:'repeat'},
+    {id:'plast',      name:'ПЛАСТИКА',      file:'plastica.png',   blend:'overlay',  opacity:.7,  repeat:'repeat'},
+    {id:'oldglas',    name:'СТАРЫЙ ГЛЯНЕЦ', file:'oldglas.png',    blend:'soft-light',opacity:.5, repeat:'repeat'},
+    {id:'staroe',     name:'СТАРОЕ',        file:'staroe.png',     blend:'multiply', opacity:.5,  repeat:'repeat'},
+    {id:'rjava',      name:'РЖАВАЯ',        file:'rjava.png',      blend:'multiply', opacity:.6,  repeat:'repeat'},
+    {id:'beton',      name:'БЕТОН',         file:'beton.png',      blend:'multiply', opacity:.6,  repeat:'repeat'},
+    {id:'shipeniya',  name:'ШИПЕНИЯ',       file:'shipeniya.png',  blend:'screen',   opacity:.5,  repeat:'repeat'},
+    {id:'zolotoy',    name:'ЗОЛОТОЙ',       file:'zolotoy.png',    blend:'screen',   opacity:.6,  repeat:'repeat'}
+    // при желании добавим ещё — просто впиши по аналогии
+  ];
+
+  // 4) Рендер плиток
+  function tileStyle(o){
+    const url = `url("${encodeURI(base + o.file)}")`;
+    const size = (o.repeat==='repeat') ? 'auto' : 'cover';
+    return `background-image:${url};background-position:center;background-repeat:${o.repeat||'no-repeat'};background-size:${size};`;
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    overlays.forEach(o=>{
+      const el = document.createElement('div');
+      el.className = 'ovl-item'; el.dataset.id = o.id;
+      el.innerHTML = `<div class="ovl-thumb" style="${tileStyle(o)}"></div><div class="ovl-name">${o.name}</div>`;
+      el.addEventListener('click', ()=> apply(o, {save:true, focus:true}));
+      grid.appendChild(el);
+    });
+    const saved = load() || overlays[0]?.id;
+    const def = overlays.find(x=>x.id===saved) || overlays[0];
+    apply(def, {save:false, focus:false});
+  }
+
+  function save(id){ try{ localStorage.setItem('t2p_overlay', id); }catch(_){} }
+  function load(){ try{ return localStorage.getItem('t2p_overlay'); }catch(_){ return null } }
+
+  // 5) Применение (за текстом)
+  function apply(o, {save:wantSave=false, focus=false}={}){
+    if(!ovl) return;
+    ovl.style.backgroundImage   = `url("${encodeURI(base + o.file)}")`;
+    ovl.style.backgroundRepeat  = o.repeat || 'no-repeat';
+    ovl.style.backgroundPosition= 'center';
+    ovl.style.backgroundSize    = (o.repeat==='repeat') ? 'auto' : 'cover';
+    ovl.style.mixBlendMode      = o.blend || 'normal';
+    ovl.style.opacity           = (o.opacity==null ? 1 : o.opacity);
+
+    // подсветка активной плитки
+    if(focus){
+      grid.querySelectorAll('.ovl-item').forEach(i=> i.classList.toggle('active', i.dataset.id===o.id));
+    } else {
+      const act = grid.querySelector(`[data-id="${o.id}"]`);
+      if(act) act.classList.add('active');
+    }
+    if(wantSave) save(o.id);
+  }
+
+  render();
+})();
+</script>
+<script id="ovl-js">
+(function(){
+  const list = document.getElementById('presetList');
+  if(!list) return;
+
+  // 1) Панель «Оверлеи»
+  if(!document.getElementById('ovlPanel')){
+    const block = document.createElement('div');
+    block.id = 'ovlPanel';
+    block.className = 'ovl-wrap';
+    block.innerHTML = '<h1 class="ovl-title">✨ БЕСПЛАТНЫЕ ОВЕРЛЕИ</h1><div class="ovl-grid" id="ovlGrid"></div>';
+    list.after(block);
+  }
+  const grid = document.getElementById('ovlGrid');
+
+  // 2) Слой ПОД канвасом (за текстом)
+  const wrap = document.querySelector('.preview-wrap');
+  if(!wrap) return;
+  if(getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+
+  let ovl = document.getElementById('lvkOverlay');
+  if(!ovl){
+    ovl = document.createElement('div');
+    ovl.id = 'lvkOverlay';
+    ovl.style.position = 'absolute';
+    ovl.style.inset = '0';
+    ovl.style.pointerEvents = 'none';
+    ovl.style.zIndex = '0';     // canvas у тебя z-index:1 — значит оверлей окажется СНИЗУ
+    wrap.prepend(ovl);
+  }
+
+  // 3) Твои файлы -> русские названия, повтор/блендинг по смыслу
+  const base = 'assets/overlays/';
+
+  // Хелперы: определим режимы по имени, можно менять по вкусу
+  function isTile(f){
+    // однообразные текстуры — повторяем pattern
+    return /pesok|asfalt|beton|rjavaya|celofan|bumaga|steklo|tkan|koja|kirpichi|kapli|camera|film/i.test(f)
+        || /sneg|metel|dojd/i.test(f)
+        || /blesk/i.test(f);
+  }
+  function blendFor(f){
+    if (/rjavaya|beton|asfalt|kirpichi|pesok|bumaga/i.test(f)) return 'multiply';  // тёмные фактуры
+    if (/solnce|raduga|violet|baklajan|RED|ocean|nebo|zoloto|siyan/i.test(f)) return 'screen'; // светлые/блики/тон
+    if (/sneg|metel|dojd|kapli|blesk|steklo/i.test(f)) return 'screen';
+    if (/film|camera|celofan|tkan|koja/i.test(f)) return 'overlay';
+    return 'overlay';
+  }
+  function titleFor(file){
+    // русские подписи в UI
+    const map = {
+      'nebo.png':'НЕБО','violet.png':'ФИОЛЕТОВЫЙ','baklajan.png':'БАКЛАЖАН',
+      'pesok.png':'ПЕСОК','RED.png':'RED','solnce.png':'СОЛНЦЕ','film.png':'ФИЛЬМ',
+      'ocean.png':'ОКЕАН','raduga.png':'РАДУГА','plyaj.png':'ПЛЯЖ','Dojd.png':'ДОЖДЬ',
+      'Rjavaya.png':'РЖАВАЯ','Asfalt.png':'АСФАЛЬТ','celofan.png':'ЦЕЛЛОФАН',
+      'sneg.png':'СНЕГ','sneg 2.png':'СНЕГ 2','sneg 3.png':'СНЕГ 3','metel.png':'МЕТЕЛЬ',
+      'sneg 4.png':'СНЕГ 4','sneg 5.png':'СНЕГ 5','blesk.png':'БЛЕСК','dojd 2.png':'ДОЖДЬ 2',
+      'siyanie.png':'СИЯНИЕ','siyanie 2.png':'СИЯНИЕ 2','siyanie 3.png':'СИЯНИЕ 3',
+      'siyanie 4.png.png':'СИЯНИЕ 4','son.png':'СОН','raduga 2.png':'РАДУГА 2',
+      'zoloto.png':'ЗОЛОТО','zoloto 2.png':'ЗОЛОТО 2','bumaga.png':'БУМАГА',
+      'steklo.png':'СТЕКЛО','tkan.png':'ТКАНЬ','koja.png':'КОЖА','kapli.png':'КАПЛИ',
+      'art.png':'АРТ','kirpichi.png':'КИРПИЧИ','camera.png':'КАМЕРА',
+    };
+    return map[file] || file.replace(/\\.png$/i,'').toUpperCase();
+  }
+  function makeId(file){ return file.toLowerCase().replace(/\\s+/g,'_').replace(/[^a-z0-9_\\.]/g,'').replace(/\\.png$/,''); }
+
+  const files = [
+    'nebo.png','violet.png','baklajan.png','pesok.png','RED.png','solnce.png','film.png','ocean.png','raduga.png','plyaj.png','Dojd.png','Rjavaya.png','Asfalt.png','celofan.png','sneg.png','sneg 2.png','sneg 3.png','metel.png','sneg 4.png','sneg 5.png','blesk.png','dojd 2.png','siyanie.png','siyanie 2.png','siyanie 3.png','siyanie 4.png.png','son.png','raduga 2.png','zoloto.png','zoloto 2.png','bumaga.png','steklo.png','tkan.png','koja.png','kapli.png','art.png','kirpichi.png','camera.png'
+  ];
+
+  const overlays = [{ id:'none', name:'НЕТ', file:null, repeat:'no-repeat', blend:'normal', opacity:0 }]
+    .concat(files.map(file=>{
+      const repeat = isTile(file) ? 'repeat' : 'no-repeat';
+      return {
+        id: makeId(file),
+        name: titleFor(file),
+        file,
+        repeat,
+        blend: blendFor(file),
+        opacity: /RED|baklajan|violet|zoloto|raduga|solnce|siyan/i.test(file) ? 0.7 :
+                 /sneg|metel|dojd|blesk|kapli/i.test(file) ? 0.6 :
+                 /rjavaya|beton|asfalt|kirpichi|pesok|bumaga/i.test(file) ? 0.55 :
+                 0.6
+      };
+    }));
+
+  // 4) Рендер плиток
+  function tileStyle(o){
+    if(!o.file){ return 'background:#0f1118;'; }
+    const url = `url("${encodeURI(base + o.file)}")`;
+    const size = (o.repeat==='repeat') ? 'auto' : 'cover';
+    return `background-image:${url};background-position:center;background-repeat:${o.repeat};background-size:${size};`;
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    overlays.forEach(o=>{
+      const el = document.createElement('div');
+      el.className = 'ovl-item'; el.dataset.id = o.id;
+      el.innerHTML = `<div class="ovl-thumb" style="${tileStyle(o)}"></div><div class="ovl-name">${o.name}</div>`;
+      el.addEventListener('click', ()=> apply(o, {save:true, focus:true}));
+      grid.appendChild(el);
+    });
+    const saved = load() || overlays[0].id;
+    const def = overlays.find(x=>x.id===saved) || overlays[0];
+    apply(def, {save:false, focus:false});
+  }
+
+  function save(id){ try{ localStorage.setItem('t2p_overlay_bg', id); }catch(_){} }
+  function load(){ try{ return localStorage.getItem('t2p_overlay_bg'); }catch(_){ return null } }
+
+  // 5) Применение (всегда за текстом)
+  function apply(o, {save:wantSave=false, focus=false}={}){
+    if(!ovl) return;
+    if(!o.file){
+      ovl.style.background = 'none';
+      ovl.style.opacity = 0;
+      ovl.style.mixBlendMode = 'normal';
+    } else {
+      ovl.style.backgroundImage    = `url("${encodeURI(base + o.file)}")`;
+      ovl.style.backgroundRepeat   = o.repeat;
+      ovl.style.backgroundPosition = 'center';
+      ovl.style.backgroundSize     = (o.repeat==='repeat') ? 'auto' : 'cover';
+      ovl.style.mixBlendMode       = o.blend || 'overlay';
+      ovl.style.opacity            = (o.opacity==null? 0.6 : o.opacity);
+    }
+
+    // подсветка активного
+    if(focus){
+      grid.querySelectorAll('.ovl-item').forEach(i=> i.classList.toggle('active', i.dataset.id===o.id));
+    } else {
+      const act = grid.querySelector(`[data-id="${o.id}"]`);
+      if(act) act.classList.add('active');
+    }
+
+    if(wantSave){ save(o.id); }
+    // отдаём наружу текущий выбор (если вдруг пригодится для экспорта и т.п.)
+    window.__t2p_bg_overlay = o;
+  }
+
+  render();
+})();
+</script>
+<script>
+  const sel = document.getElementById('fontFamily');
+  // восстановить
+  (function(){
+    const saved = localStorage.getItem('t2p_font');
+    if (saved) { sel.value = saved; if (typeof setFontFamily==='function') setFontFamily(saved); }
+    if (typeof renderText==='function') renderText();
+  })();
+  // сохранять при смене
+  sel.addEventListener('change', e=>{
+    localStorage.setItem('t2p_font', e.target.value);
+  });
+</script>
+
+<script>
+  // восстановить сохранённый шрифт
+  (function(){
+    var sel = document.getElementById('fontFamily');
+    if(!sel) return;
+    var saved = localStorage.getItem('t2p_font');
+    if(saved) sel.value = saved;
+
+    // применить при старте
+    if (typeof setFontFamily === 'function') setFontFamily(sel.value);
+    if (typeof renderText === 'function') renderText();
+
+    // обработчик смены
+    sel.addEventListener('change', function(e){
+      var val = e.target.value;
+      localStorage.setItem('t2p_font', val);
+      if (typeof setFontFamily === 'function') setFontFamily(val);
+      if (typeof renderText === 'function') renderText();
+    });
+  })();
+</script>
+<script>
+(function(){
+  // 1) находим "текстовый" чип и помечаем его chip--text
+  // считаем текстовым тот .chip, где есть input[type=text] / textarea / [contenteditable]
+  const chips = Array.from(document.querySelectorAll('.chip'));
+  let textChip = chips.find(c => c.querySelector('input[type="text"], textarea, [contenteditable=""], [contenteditable="true"]'));
+  if (!textChip) {
+    // если не нашли — оставим первый чип как текстовый, чтобы хоть что-то было видно
+    textChip = chips[0] || null;
+  }
+  if (textChip) textChip.classList.add('chip--text');
+
+  // 2) добавляем мини-кнопку "Настройки" рядом с текстовым полем
+  let anchor = (textChip && (textChip.querySelector('.row') || textChip)) || document.body;
+  const btn = document.createElement('button');
+  btn.id = 'settingsToggleMini';
+  btn.type = 'button';
+  btn.textContent = 'Настройки';
+  btn.setAttribute('aria-expanded','false');
+  anchor.appendChild(btn);
+
+  // 3) логика открытия/закрытия
+  function setOpen(open){
+    document.body.classList.toggle('settings-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  setOpen(false); // старт: всё закрыто, видна только chip--text
+
+  btn.addEventListener('click', ()=> setOpen(!document.body.classList.contains('settings-open')));
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') setOpen(false); });
+
+  // 4) если у тебя уже был селект шрифта — пусть он работает как раньше
+  const sel = document.getElementById('fontFamily');
+  if (sel){
+    const saved = localStorage.getItem('t2p_font');
+    if (saved) sel.value = saved;
+    if (typeof setFontFamily === 'function') setFontFamily(sel.value);
+    if (typeof renderText === 'function') renderText();
+    sel.addEventListener('change', e=>{
+      const val = e.target.value;
+      localStorage.setItem('t2p_font', val);
+      if (typeof setFontFamily === 'function') setFontFamily(val);
+      if (typeof renderText === 'function') renderText();
+    });
+  }
+})();
+</script>
+<style>
+  /* превью в сетке оверлеев */
+  #ovlGrid{
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px; max-height:320px; overflow:auto;
+  }
+  .ovl-item{
+    background:#131720; border:1px solid #2a2f3a; border-radius:12px;
+    overflow:hidden; user-select:none; cursor:pointer;
+  }
+  .ovl-thumb{
+    aspect-ratio:16/9;             /* видно даже до загрузки */
+    background:#0f1218 center/cover no-repeat;
+  }
+  .ovl-name{ padding:8px 10px; font-size:12px; color:#e9eef9; }
+  .ovl-item.active{ box-shadow:0 0 0 2px #1fd1a5 inset; }
+  .ovl-thumb.err{ display:flex; align-items:center; justify-content:center; color:#9aa3b6; font-size:12px; }
+</style>
+
+<script>
+/* --- ПАТЧ ПРЕВЬЮ ДЛЯ ОВЕРЛЕЕВ --- */
+(function(){
+  const base = 'assets/overlays/';                 // та же база, что и у apply()
+  const grid = document.getElementById('ovlGrid'); // твоя сетка
+  if(!grid) return;
+
+  // ищем элементы с data-id из твоего массива overlays
+  const items = grid.querySelectorAll('.ovl-item');
+
+  // утилита: попробовать несколько путей
+  function loadPreview(elThumb, file){
+    if(!file){ elThumb.style.background='linear-gradient(135deg,#111,#0d0f16)'; return; }
+
+    const exact = base + file;
+    const candidates = [
+      exact,
+      encodeURI(exact),
+      base + file.toLowerCase(),
+      base + file.replace(/ /g,'%20'),
+      base + file.replace(/\s+/g,'_').toLowerCase()
+    ];
+
+    let i = 0;
+    function tryNext(){
+      if(i >= candidates.length){
+        elThumb.classList.add('err');
+        elThumb.textContent = 'нет файла';
+        return;
+      }
+      const src = candidates[i++];
+      const img = new Image();
+      img.onload = () => { elThumb.style.backgroundImage = `url("${src}")`; };
+      img.onerror = tryNext;
+      img.src = src;
+    }
+    tryNext();
+  }
+
+  // если рендеришь плитки сам — внутри каждой должен быть .ovl-thumb
+  items.forEach(item=>{
+    const id = item.dataset.id;
+    const thumb = item.querySelector('.ovl-thumb');
+    if(!thumb) return;
+
+    // вытаскиваем конфиг из уже объявленного массива overlays
+    if (window.overlays && Array.isArray(window.overlays)){
+      const conf = window.overlays.find(o => o.id === id);
+      if(conf && conf.file){
+        loadPreview(thumb, conf.file);
+      }
+    } else {
+      // fallback: если в thumb уже есть inline-style с background, не трогаем
+      const hasBg = thumb.style.backgroundImage && thumb.style.backgroundImage !== 'none';
+      if(!hasBg){
+        // ничего не знаем о файле — оставим заглушку
+        thumb.style.background = 'linear-gradient(135deg,#111,#0d0f16)';
+      }
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  const logo = document.querySelector('.lvk-logo');
+  const modal = document.getElementById('lvkModal');
+  if(!logo || !modal) return;
+
+  const closeBtn = modal.querySelector('.lvk-modal-close');
+  const backdrop = modal.querySelector('.lvk-modal-backdrop');
+
+  logo.addEventListener('click', e=>{
+    e.preventDefault();
+    modal.hidden = false;
+  });
+  closeBtn.addEventListener('click', ()=> modal.hidden = true);
+  backdrop.addEventListener('click', ()=> modal.hidden = true);
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape') modal.hidden = true;
+  });
+})();
+</script>
+<script>
+(function(){
+  const splash = document.getElementById('lvkSplash');
+  if(!splash) return;
+
+  document.body.classList.add('splash-lock');
+
+  // Собираем заголовок по буквам
+  const head = splash.querySelector('.splash-head');
+  const text = head?.getAttribute('data-text') || '';
+  if(head && text){
+    head.innerHTML = '';
+    const letters = [...text];
+    const baseDelay = 55; // мс между буквами
+    let i = 0;
+    for(const ch of letters){
+      const span = document.createElement('span');
+      span.className = 'ch';
+      span.textContent = ch;
+      // пробелы появляются быстрее, чтобы не было провалов
+      const step = (ch === ' ') ? 20 : baseDelay;
+      span.style.animationDelay = (180 + i*step) + 'ms';
+      head.appendChild(span);
+      i++;
+    }
+  }
+
+  // Когда последняя буква «встала», даём тень и блик, а также показываем кнопку
+  const letters = splash.querySelectorAll('.splash-head .ch');
+  const lastDelay = (()=> {
+    if(!letters.length) return 0;
+    const last = letters[letters.length-1];
+    const d = parseFloat(getComputedStyle(last).animationDelay||'0')*1000;
+    const dur = 550; // длительность chRise
+    return d + dur;
+  })();
+
+  setTimeout(()=>{
+    head?.classList.add('done');          // включает тень + shine
+    splash.classList.add('splash--ready'); // раскрывает кнопку
+  }, lastDelay + 120);
+
+  function hideSplash(){
+    splash.classList.add('is-hidden');
+    document.body.classList.remove('splash-lock');
+    setTimeout(()=> splash.remove(), 700);
+  }
+
+  // Только по кнопке (по твоему запросу)
+  splash.querySelector('.splash-skip')?.addEventListener('click', hideSplash);
+  // Если захочешь клик по бэкграунду — раскомментируй:
+  // splash.addEventListener('click', e=>{ if(e.target === splash) hideSplash(); });
+
+})();
+// где показываешь кнопку (splash.classList.add('splash--ready'))
+setTimeout(()=>{
+  head?.classList.add('done');
+  splash.classList.add('splash--ready');   // появится через +200мс
+}, lastDelay + 200);
+// клавиатура: Enter/Space/Escape — закрыть
+window.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' || e.key === ' ' || e.key === 'Escape'){
+    e.preventDefault();
+    hideSplash();
+  }
+});
+
+</script>
+<script>
+// === Levakand — Global Undo/Redo + Copy/Paste + Arrows Move + Delete ===
+// ВЕРСИЯ СОВМЕСТИМА С window.T2P = { els, state, draw }
+(function(){
+  if (window.__LVK_UNDO_INSTALLED__) return;
+  window.__LVK_UNDO_INSTALLED__ = true;
+
+  // Ждём, пока появится T2P (els/state/draw)
+  function waitT2P(cb, tries=0){
+    if (window.T2P && T2P.els && T2P.draw) return cb(T2P);
+    if (tries > 200) return; // ~4с
+    setTimeout(()=>waitT2P(cb, tries+1), 20);
+  }
+
+  waitT2P(({els, state, draw})=>{
+    const UNDO_MAX = 80;
+    const undoStack = [], redoStack = [];
+
+    // ---------- Snapshots ----------
+    function makeSnap(){
+      const vals = {};
+      try{
+        Object.entries(els).forEach(([k,el])=>{
+          if (el && "value" in el) vals[k] = el.value;
+          // чекбоксы/радио: страховка
+          if (el && el.type === "checkbox") vals[k] = !!el.checked;
+          if (el && el.type === "radio") vals[k] = !!el.checked;
+        });
+      }catch(_){}
+      return { vals, st: JSON.parse(JSON.stringify(state||{})) };
+    }
+    function applySnap(s){
+      if(!s) return;
+      try{
+        Object.entries(s.vals||{}).forEach(([k,v])=>{
+          const el = els[k];
+          if (!el) return;
+          if ("value" in el) el.value = v;
+          if (el.type === "checkbox") el.checked = !!v;
+          if (el.type === "radio") el.checked = !!v;
+        });
+        Object.assign(state, s.st||{});
+      }catch(_){}
+      draw && draw();
+    }
+    function pushUndo(){
+      undoStack.push(makeSnap());
+      if (undoStack.length > UNDO_MAX) undoStack.shift();
+      redoStack.length = 0;
+    }
+
+    // ---------- Первичный снимок ----------
+    pushUndo();
+
+    // ---------- Отслеживание изменений всех контролов ----------
+    const isCtrlEl = (el)=> !!el && (el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA");
+    document.addEventListener("input", (e)=>{
+      const t = e.target;
+      if (!t) return;
+      if (isCtrlEl(t) && "value" in t && e.isTrusted) pushUndo();
+    }, true);
+    document.addEventListener("change", (e)=>{
+      const t = e.target;
+      if (!t) return;
+      if (isCtrlEl(t) && e.isTrusted) pushUndo();
+    }, true);
+
+    // ---------- Оборачиваем пресеты в Undo ----------
+    if (window.presets){
+      Object.keys(window.presets).forEach(id=>{
+        const orig = window.presets[id];
+        if (typeof orig === "function" && !orig.__lvk_wrapped){
+          window.presets[id] = function(...args){
+            pushUndo();
+            return orig.apply(this, args);
+          };
+          window.presets[id].__lvk_wrapped = true;
+        }
+      });
+    }
+
+    // ---------- Горячие клавиши ----------
+    function isEditableActive(){
+      const a = document.activeElement;
+      if (!a) return false;
+      if (a.isContentEditable) return true;
+      const tag = a.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || a.closest('input,textarea,[contenteditable="true"]');
+    }
+
+    // Быстрый доступ к позиционированию текста (двигать стрелками)
+    function n(v, def){ const x = parseFloat(v); return Number.isFinite(x) ? x : def; }
+    function bumpPad(dx, dy){
+      const px = els.padX, py = els.padY;
+      if (!px || !py) return;
+      pushUndo();
+      px.value = n(px.value, 0) + dx;
+      py.value = n(py.value, 0) + dy;
+      draw();
+    }
+
+    // Clipboard payload (для Ctrl+C/V вне полей): весь проект
+    function buildPayload(){
+      const payload = { values:{}, state: JSON.parse(JSON.stringify(state||{})), _t:"levakand-settings-v1" };
+      Object.entries(els).forEach(([k,el])=>{
+        if(el && "value" in el) payload.values[k] = el.value;
+        if(el && el.type === "checkbox") payload.values[k] = !!el.checked;
+        if(el && el.type === "radio")    payload.values[k] = !!el.checked;
+      });
+      return JSON.stringify(payload, null, 2);
+    }
+    async function pastePayload(){
+      try{
+        const txt = await navigator.clipboard.readText();
+        const obj = JSON.parse(txt||"{}");
+        if (obj && obj._t === "levakand-settings-v1"){
+          pushUndo();
+          // применяем values
+          Object.entries(obj.values||{}).forEach(([k,v])=>{
+            const el = els[k];
+            if (!el) return;
+            if ("value" in el) el.value = v;
+            if (el.type === "checkbox") el.checked = !!v;
+            if (el.type === "radio") el.checked = !!v;
+          });
+          // применяем state
+          Object.assign(state, obj.state||{});
+          draw();
+          return true;
+        }
+      }catch(_){}
+      return false;
+    }
+
+    window.addEventListener("keydown", async (e)=>{
+      const mod = e.ctrlKey || e.metaKey;
+
+      // --- Undo / Redo (всегда глобально) ---
+      if (mod && e.key.toLowerCase() === "z" && !e.shiftKey){
+        e.preventDefault();
+        const snap = undoStack.pop();
+        if (snap){
+          redoStack.push(makeSnap());
+          applySnap(snap);
+        }
+        return;
+      }
+      if ( (mod && e.key.toLowerCase() === "z" && e.shiftKey) || (mod && e.key.toLowerCase() === "y") ){
+        e.preventDefault();
+        const snap = redoStack.pop();
+        if (snap){
+          undoStack.push(makeSnap());
+          applySnap(snap);
+        }
+        return;
+      }
+
+      // --- Delete: если НЕ внутри инпута — очистить текст проекта ---
+      if (e.key === "Delete" && !isEditableActive()){
+        e.preventDefault();
+        if (els.text || els.textBottom){
+          pushUndo();
+          if (els.text) els.text.value = "";
+          if (els.textBottom) els.textBottom.value = "";
+          draw();
+        }
+        return;
+      }
+
+      // --- Стрелки: двигать текст (через padX/padY), если НЕ в инпуте ---
+      if (!isEditableActive() && ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 1;
+        if (e.key === "ArrowLeft")  bumpPad(-step, 0);
+        if (e.key === "ArrowRight") bumpPad(+step, 0);
+        if (e.key === "ArrowUp")    bumpPad(0, -step);
+        if (e.key === "ArrowDown")  bumpPad(0, +step);
+        return;
+      }
+
+      // --- Copy/Paste проекта, если НЕ в поле ввода ---
+      if (!isEditableActive() && mod && e.key.toLowerCase() === "c"){
+        e.preventDefault();
+        try{ await navigator.clipboard.writeText(buildPayload()); }catch(_){}
+        return;
+      }
+      if (!isEditableActive() && mod && e.key.toLowerCase() === "v"){
+        e.preventDefault();
+        const ok = await pastePayload();
+        if (!ok){
+          // если буфер не наш — не мешаем обычной вставке
+          // (но т.к. не в инпуте, вставлять некуда — просто игнор)
+        }
+        return;
+      }
+    }, true);
+
+    // ---------- Предустановки: клики через захват, чтобы Undo был до применения ----------
+    const presetList = document.getElementById("presetList");
+    if (presetList){
+      presetList.addEventListener("click", (e)=>{
+        const btn = e.target.closest(".preset-btn");
+        if (btn) pushUndo();
+      }, true);
+    }
+
+  }); // waitT2P
+})();
+</script>
+
+
+</body>
+</html>
